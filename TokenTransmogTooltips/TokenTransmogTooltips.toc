@@ -1,4 +1,4 @@
-## Interface: 120105, 120107
+## Interface: 120107, 120200
 ## Title: |cFFe6cc80TokenTransmogTooltips|r
 ## Author: McTalian
 ## Version: @project-version@
