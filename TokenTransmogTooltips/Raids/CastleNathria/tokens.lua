@@ -3,8 +3,10 @@ local addonName, ns = ...
 local LOWER_ILEVEL_NON_MYTHIC_WEAPON_APPEARANCES = {
 	[41547] = {
 		108908, -- https://wowhead.com/item=175251 (183893 token)
-		112312, -- https://wowhead.com/item=179527 (183893 token)
 		115591, -- https://wowhead.com/item=184273 (183893 token)
+	},
+	[41757] = {
+		112312, -- https://wowhead.com/item=179527 (183893 token)
 	},
 	[42368] = {
 		112328, -- https://wowhead.com/item=179544 (183893 token)
@@ -254,7 +256,7 @@ local LOWER_ILEVEL_NON_MYTHIC_OFFHAND_APPEARANCES = {
 	[41564] = {
 		108910, -- https://wowhead.com/item=175254
 	},
-	[42398] = {
+	[42308] = {
 		112354, -- https://wowhead.com/item=179570
 	},
 }
