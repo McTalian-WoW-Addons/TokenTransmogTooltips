@@ -1,0 +1,32 @@
+name: Data Checks
+
+on:
+  pull_request:
+    paths:
+      - TokenTransmogTooltips/Raids/**
+      - .scripts/**
+      - .github/workflows/data-checks.yml
+
+permissions: {}
+
+concurrency:
+  group: data-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  appearance-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test scripts
+        run: make scripts_test
+      - name: Validate appearance data against wago.tools
+        run: make validate_data ARGS=--allow-unavailable
+      - name: Compare raid data with wago.tools
+        if: ${{ !cancelled() }}
+        run: make compare_data ARGS=--allow-unavailable

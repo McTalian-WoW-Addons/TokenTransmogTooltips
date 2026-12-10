@@ -14,12 +14,16 @@ slot.
 """
 
 import argparse
+import json
 import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 import wago
+
+# Known token mismatches: {raid dir: {"missing_tokens": {issue: [item ID]}}}.
+EXCEPTIONS = Path(__file__).resolve().parent / "wago_exceptions.json"
 
 # Index + 1 is the class ID; bit `index` of a class mask.
 CLASSES = [
@@ -378,6 +382,10 @@ def compare(gear, existing):
                 f"{label}: generated appearance {source['appearance_id']}, "
                 f"checked in {sorted(current)}"
             )
+        elif len(current) > 1:
+            counts["different"] += 1
+            extra = sorted(set(current) - {source["appearance_id"]})
+            differences.append(f"{label}: extra appearances checked in {extra}")
         elif source["source_id"] not in current[source["appearance_id"]]:
             counts["appearance"] += 1
             differences.append(
@@ -387,6 +395,35 @@ def compare(gear, existing):
         else:
             counts["exact"] += 1
     return counts, differences
+
+
+def load_missing_tokens(raid):
+    """{item ID: issue} for tokens the raid's data is known to lack."""
+    entry = json.loads(EXCEPTIONS.read_text(encoding="utf-8")).get(raid, {})
+    return {
+        item_id: issue
+        for issue, item_ids in entry.get("missing_tokens", {}).items()
+        for item_id in item_ids
+    }
+
+
+def check_tokens(found, checked_in, excused):
+    """Compare token IDs. Returns (report lines, passed)."""
+    missing = found - checked_in
+    unexpected = sorted(missing - set(excused))
+    extra = sorted(checked_in - found)
+    stale = sorted(set(excused) - missing)
+    lines = [
+        f"tokens: {len(found & checked_in)} in both, "
+        f"only generated {unexpected}, only checked in {extra}"
+    ]
+    for issue in sorted(set(excused.values())):
+        known = sorted(i for i in missing if excused.get(i) == issue)
+        if known:
+            lines.append(f"known missing tokens (#{issue}): {known}")
+    if stale:
+        lines.append(f"no longer missing, remove from {EXCEPTIONS.name}: {stale}")
+    return lines, not (unexpected or extra or stale)
 
 
 def main(argv=None):
@@ -446,12 +483,10 @@ def main(argv=None):
             text = path.read_text(encoding="utf-8")
             known |= {int(i) for i in re.findall(r"^\s*\[(\d+)\]\s*=", text, re.M)}
         found = {t["id"] for t in tokens + curios}
-        print(
-            f"tokens: {len(found & known)} in both, "
-            f"only generated {sorted(found - known)}, "
-            f"only checked in {sorted(known - found)}"
-        )
-        return 1 if counts["different"] or problems or found != known else 0
+        excused = load_missing_tokens(Path(args.compare).resolve().name)
+        lines, tokens_ok = check_tokens(found, known, excused)
+        print("\n".join(lines))
+        return 1 if counts["different"] or problems or not tokens_ok else 0
 
     print("## Token Data Output\n")
     print("```text")
