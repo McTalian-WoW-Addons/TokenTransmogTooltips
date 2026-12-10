@@ -5,6 +5,7 @@ luacov.stats.out
 luacov.report.out
 
 __pycache__/
+.cache/
 
 .claude/worktrees/
 .claude/.last-checks.json

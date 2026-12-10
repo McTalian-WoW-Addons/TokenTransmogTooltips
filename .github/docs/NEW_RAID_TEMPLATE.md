@@ -23,6 +23,8 @@
 
 ## 👤 USER: Token Discovery
 
+> **Raids from Vault of the Incarnates onward**: skip the game client. `make seed RAID="<raid name>"` prints both the Token Data Output and Appearance Data Output blocks. See [wago-seed.md](wago-seed.md).
+
 ### For Raids (Source Type: Raid)
 
 Open the DungeonJournal in-game with an alpha build of TokenTransmogTooltips. Navigate to the raid, select "All Classes" filter and select a Difficulty in the dropdown. Click the "Extract Tokens" button to copy the token data to your clipboard. Paste the output below. Repeat the process for each difficulty.
