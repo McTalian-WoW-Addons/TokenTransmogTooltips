@@ -65,7 +65,7 @@ ns._Gear.VotI["DEATHKNIGHT"] = {
 			},
 		},
 		["SHOULDERS"] = {
-			[76262] = {
+			[76252] = {
 				182829,
 			},
 		},
