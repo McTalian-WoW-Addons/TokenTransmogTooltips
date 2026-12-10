@@ -27,3 +27,6 @@ jobs:
         run: make scripts_test
       - name: Validate appearance data against wago.tools
         run: make validate_data ARGS=--allow-unavailable
+      - name: Compare raid data with wago.tools
+        if: ${{ !cancelled() }}
+        run: make compare_data ARGS=--allow-unavailable

@@ -6,6 +6,7 @@ ItemModifiedAppearance and belong to that appearance.
 """
 
 import argparse
+import http.client
 import os
 import re
 import sys
@@ -64,8 +65,9 @@ def load_appearances(tables, attempts=3, delay=10):
                 int(row["ID"]): int(row["ItemAppearanceID"])
                 for row in tables.rows(TABLE)
             }
-        # OSError covers network failures; the others a response that isn't the CSV.
-        except (OSError, KeyError, ValueError) as error:
+        # OSError and HTTPException cover network failures, including cut-off
+        # downloads; the others a response that isn't the CSV.
+        except (OSError, http.client.HTTPException, KeyError, ValueError) as error:
             print(f"attempt {attempt}: could not load {TABLE}: {error}")
             # Don't let a bad response stay in the cache.
             tables.discard(TABLE)

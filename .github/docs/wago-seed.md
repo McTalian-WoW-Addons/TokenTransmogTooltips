@@ -41,7 +41,7 @@ There is no direct token to item table, so the mapping is inferred:
 
 In-game checks are still worth doing before release.
 
-## Data check in CI
+## Data checks in CI
 
 `.scripts/wago_validate.py` verifies that every `[appearanceID] = { modID, ... }` entry under `Raids/` lists modIDs that exist and belong to that appearance. It runs on PRs that touch the data or scripts.
 
@@ -51,3 +51,27 @@ make validate_data
 
 - If wago.tools can't be reached, CI passes with a warning.
 - Data from a patch that wago's default build doesn't have yet will fail. Check it locally with `make validate_data ARGS='--build <build>'`.
+
+CI also runs `--compare` for every supported raid. Add a new raid to `RAIDS` in `.scripts/wago_compare.py`.
+
+```bash
+make compare_data
+```
+
+### Known exceptions
+
+`.scripts/wago_exceptions.json` lists token IDs that wago has and a raid's data doesn't, per raid, under the issue that explains them:
+
+```json
+{
+  "VaultOfTheIncarnates": {
+    "missing_tokens": { "58": [217316, 217317] }
+  }
+}
+```
+
+| Situation | Result |
+|---|---|
+| Mismatch, listed | pass, printed as known |
+| Mismatch, not listed | fail |
+| Listed, but no longer mismatched | fail: remove the entry |

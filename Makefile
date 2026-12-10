@@ -1,4 +1,4 @@
-.PHONY: seed validate_data scripts_test build watch boot_sim test test-cov test-only test-file test-pattern test-ci lua_deps help
+.PHONY: seed validate_data compare_data scripts_test build watch boot_sim test test-cov test-only test-file test-pattern test-ci lua_deps help
 
 # Variables
 ROCKSBIN := $(HOME)/.luarocks/bin
@@ -21,6 +21,7 @@ help:
 	@echo "  seed RAID=\"...\"     - Print token data for a raid from wago.tools"
 	@echo "                        Example: make seed RAID=\"Manaforge Omega\""
 	@echo "  validate_data       - Check appearance/mod IDs against wago.tools"
+	@echo "  compare_data        - Compare every supported raid with wago.tools"
 	@echo "  scripts_test        - Run tests for the Python scripts in .scripts/"
 	@echo "  boot_sim            - Simulate a client login to catch Lua load errors"
 
@@ -83,6 +84,9 @@ seed:
 
 validate_data:
 	@python3 .scripts/wago_validate.py $(ARGS)
+
+compare_data:
+	@python3 .scripts/wago_compare.py $(ARGS)
 
 scripts_test:
 	@python3 -m unittest discover -s .scripts
