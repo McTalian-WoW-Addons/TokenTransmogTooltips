@@ -16,4 +16,5 @@ jobs:
     with:
       addon-name: TokenTransmogTooltips
       avatar-url: https://raw.githubusercontent.com/McTalian-WoW-Addons/TokenTransmogTooltips/refs/heads/main/logo.png
+      per-channel-jobs: true
     secrets: inherit
