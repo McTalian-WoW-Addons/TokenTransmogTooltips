@@ -1,4 +1,4 @@
-.PHONY: build watch boot_sim test test-cov test-only test-file test-pattern test-ci lua_deps help
+.PHONY: seed scripts_test build watch boot_sim test test-cov test-only test-file test-pattern test-ci lua_deps help
 
 # Variables
 ROCKSBIN := $(HOME)/.luarocks/bin
@@ -18,6 +18,9 @@ help:
 	@echo "                        Example: make test-pattern PATTERN=\"modID\""
 	@echo "  test-ci             - Run tests for CI (TAP output)"
 	@echo "  lua_deps            - Install Lua dependencies"
+	@echo "  seed RAID=\"...\"     - Print token data for a raid from wago.tools"
+	@echo "                        Example: make seed RAID=\"Manaforge Omega\""
+	@echo "  scripts_test        - Run tests for the Python scripts in .scripts/"
 	@echo "  boot_sim            - Simulate a client login to catch Lua load errors"
 
 build:
@@ -67,3 +70,15 @@ test-ci:
 
 lua_deps:
 	@luarocks install tokentransmogtooltips-1-1.rockspec --local --force --lua-version 5.4
+
+# Seed token data from wago.tools (Vault of the Incarnates onward).
+# ARGS passes extra flags, e.g. ARGS='--compare TokenTransmogTooltips/Raids/ManaforgeOmega'
+seed:
+	@if [ -z "$(RAID)" ]; then \
+		echo "Usage: make seed RAID=\"Manaforge Omega\" [ARGS=...]"; \
+		exit 1; \
+	fi
+	@python3 .scripts/wago_seed.py "$(RAID)" $(ARGS)
+
+scripts_test:
+	@python3 -m unittest discover -s .scripts
