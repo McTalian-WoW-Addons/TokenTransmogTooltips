@@ -40,3 +40,14 @@ There is no direct token to item table, so the mapping is inferred:
 - Non-raid sources: use `/tttgen` Item List mode.
 
 In-game checks are still worth doing before release.
+
+## Data check in CI
+
+`.scripts/wago_validate.py` verifies that every `[appearanceID] = { modID, ... }` entry under `Raids/` lists modIDs that exist and belong to that appearance. It runs on PRs that touch the data or scripts.
+
+```bash
+make validate_data
+```
+
+- If wago.tools can't be reached, CI passes with a warning.
+- Data from a patch that wago's default build doesn't have yet will fail. Check it locally with `make validate_data ARGS='--build <build>'`.

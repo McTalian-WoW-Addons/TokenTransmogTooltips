@@ -41,6 +41,11 @@ class Tables:
         self._fetched.add(name)
         return target
 
+    def discard(self, name):
+        """Drop a cached table, e.g. after it turned out to be unreadable."""
+        (self.dir / f"{name}.csv").unlink(missing_ok=True)
+        self._fetched.discard(name)
+
     def rows(self, name):
         with open(self.path(name), encoding="utf-8", newline="") as handle:
             yield from csv.DictReader(handle)
