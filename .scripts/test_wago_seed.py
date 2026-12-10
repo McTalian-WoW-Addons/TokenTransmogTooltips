@@ -101,9 +101,34 @@ class DownloadTest(unittest.TestCase):
             self.assertFalse((Path(cache) / "latest" / "Item.csv").exists())
 
 
+def full_token(item_id, slot):
+    return {"id": item_id, "slot": slot, "classes": list(range(13))}
+
+
+class CoverageProblemsTest(unittest.TestCase):
+    def setUp(self):
+        self.tokens = [full_token(i, slot) for i, slot in enumerate(wago_seed.SLOTS)]
+
+    def test_full_coverage(self):
+        self.assertEqual(wago_seed.coverage_problems(self.tokens), [])
+
+    def test_missing_slot(self):
+        self.assertEqual(
+            wago_seed.coverage_problems(self.tokens[:-1]),
+            ["LEGGINGS: no token (missing --instance?)"],
+        )
+
+    def test_missing_class_in_slot(self):
+        self.tokens[0]["classes"] = list(range(12))
+        self.assertEqual(
+            wago_seed.coverage_problems(self.tokens), ["EVOKER HELM: no token"]
+        )
+
+
 class CompareExitStatusTest(unittest.TestCase):
-    def run_compare(self, generated_ids):
-        tokens = [{"id": i, "slot": "HELM"} for i in generated_ids]
+    def run_compare(self, generated_ids, slots=wago_seed.SLOTS):
+        # One checked-in token ID, repeated across slots for full coverage.
+        tokens = [full_token(i, slot) for i in generated_ids for slot in slots]
         counts = {"exact": 1, "appearance": 0, "different": 0}
         with tempfile.TemporaryDirectory() as raid:
             (Path(raid) / "tokens.lua").write_text("  [1] = {},\n", encoding="utf-8")
@@ -119,11 +144,15 @@ class CompareExitStatusTest(unittest.TestCase):
                     compare=mock.Mock(return_value=(counts, [])),
                 ),
                 mock.patch("sys.stdout", new_callable=io.StringIO),
+                mock.patch("sys.stderr", new_callable=io.StringIO),
             ):
                 return wago_seed.main(["Raid", "--compare", raid])
 
     def test_matching_tokens_pass(self):
         self.assertEqual(self.run_compare([1]), 0)
+
+    def test_missing_slot_fails(self):
+        self.assertEqual(self.run_compare([1], wago_seed.SLOTS[:-1]), 1)
 
     def test_token_mismatch_fails(self):
         self.assertEqual(self.run_compare([1, 2]), 1)

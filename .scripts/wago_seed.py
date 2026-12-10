@@ -171,6 +171,23 @@ def find_tokens(tables, instance_ids):
     return sorted(tokens, key=by_id), sorted(curios, key=by_id)
 
 
+def coverage_problems(tokens):
+    """Slots, or classes within a slot, that no token covers."""
+    problems = []
+    for slot in SLOTS:
+        in_slot = [t for t in tokens if t["slot"] == slot]
+        if not in_slot:
+            problems.append(f"{slot}: no token (missing --instance?)")
+            continue
+        covered = {c for t in in_slot for c in t["classes"]}
+        problems.extend(
+            f"{class_file} {slot}: no token"
+            for index, (class_file, _) in enumerate(CLASSES)
+            if index not in covered
+        )
+    return problems
+
+
 def find_sets(tables, group_name):
     """{(class index, difficulty key): {id, name}} for a transmog set group."""
     group_ids = {
@@ -405,9 +422,13 @@ def main(argv=None):
     slots = [s for s in SLOTS if any(t["slot"] == s for t in tokens)]
     sets = find_sets(tables, args.set_group)
     gear, problems = build_gear(sets, find_set_sources(tables, sets), slots)
+    problems = coverage_problems(tokens) + problems
 
     for problem in problems:
         print(f"warning: {problem}", file=sys.stderr)
+    # Not a problem: Vault of the Incarnates has no curio.
+    if not curios:
+        print("warning: no curio found", file=sys.stderr)
 
     if args.compare:
         existing = read_existing(args.compare)
