@@ -5,7 +5,7 @@ local mergeTable = ns.mergeTable
 ---@class AberrusDeathknight
 ns._Gear.Aberrus["DEATHKNIGHT"] = {
 	["RAID_FINDER"] = {
-		["HELM"] = { [80411] = { 186729 } },
+		["HELM"] = { [80411] = { 186279 } },
 		["SHOULDERS"] = { [80412] = { 186285 } },
 		["CHEST"] = { [80413] = { 186267 } },
 		["GAUNTLETS"] = { [80418] = { 186276 } },
