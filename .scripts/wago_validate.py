@@ -61,10 +61,13 @@ def load_appearances(tables, attempts=3, delay=10):
     """{modID: appearanceID}, retrying the download."""
     for attempt in range(1, attempts + 1):
         try:
-            return {
+            appearances = {
                 int(row["ID"]): int(row["ItemAppearanceID"])
                 for row in tables.rows(TABLE)
             }
+            if not appearances:
+                raise ValueError("no rows")
+            return appearances
         # OSError and HTTPException cover network failures, including cut-off
         # downloads; the others a response that isn't the CSV.
         except (OSError, http.client.HTTPException, KeyError, ValueError) as error:
@@ -92,7 +95,7 @@ def main(argv=None):
     # Always fetch: a stale cache would reject data from a newer patch.
     tables = wago.Tables(args.cache_dir, args.build, refresh=True)
     appearance_of = load_appearances(tables)
-    if not appearance_of:
+    if appearance_of is None:
         message = "wago.tools is unavailable; appearance data was not validated"
         if in_actions:
             print(f"::warning::{message}")

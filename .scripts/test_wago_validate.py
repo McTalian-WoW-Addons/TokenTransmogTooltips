@@ -5,7 +5,9 @@ import io
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+import wago
 import wago_validate
 
 DATA = """\
@@ -64,6 +66,35 @@ class LoadAppearancesTest(unittest.TestCase):
             result = wago_validate.load_appearances(Unreachable(), delay=0)
         self.assertIsNone(result)
         self.assertEqual(output.getvalue().count("could not load"), 3)
+
+    def test_response_without_rows_is_retried_and_not_cached(self):
+        for body in (b"", b"<html>maintenance</html>", b"ID,ItemAppearanceID\n"):
+            with tempfile.TemporaryDirectory() as cache:
+                with (
+                    mock.patch(
+                        "urllib.request.urlopen",
+                        side_effect=lambda *a, body=body, **k: io.BytesIO(body),
+                    ) as urlopen,
+                    contextlib.redirect_stdout(io.StringIO()),
+                ):
+                    tables = wago.Tables(cache, refresh=True)
+                    result = wago_validate.load_appearances(tables, delay=0)
+                self.assertIsNone(result)
+                self.assertEqual(urlopen.call_count, 3)
+                self.assertEqual(list(Path(cache).rglob("*.csv")), [])
+
+    def test_offline_run_keeps_the_cached_table(self):
+        with tempfile.TemporaryDirectory() as cache:
+            cached = Path(cache, "latest", "ItemModifiedAppearance.csv")
+            cached.parent.mkdir()
+            cached.write_text("ID,ItemAppearanceID\n1,100\n", encoding="utf-8")
+            with (
+                mock.patch("urllib.request.urlopen", side_effect=OSError("offline")),
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                tables = wago.Tables(cache, refresh=True)
+                self.assertIsNone(wago_validate.load_appearances(tables, delay=0))
+            self.assertTrue(cached.exists())
 
 
 if __name__ == "__main__":

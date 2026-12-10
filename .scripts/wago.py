@@ -7,6 +7,9 @@ import urllib.request
 from pathlib import Path
 
 BASE_URL = "https://wago.tools/db2"
+# Seconds without a response. Three attempts in each of the two CI steps have to
+# fit in the job's time limit, or a stalled server fails the job.
+TIMEOUT = 60
 DEFAULT_CACHE = Path(__file__).resolve().parent.parent / ".cache" / "wago"
 
 # Spell descriptions run long; the csv module's default field limit is too small.
@@ -34,7 +37,7 @@ class Tables:
         partial = target.with_suffix(".part")
         request = urllib.request.Request(url, headers={"User-Agent": "wago-db2-client"})
         # The URL is always BASE_URL (https) plus a table name.
-        with urllib.request.urlopen(request, timeout=300) as response:  # nosec B310
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # nosec B310
             # read() raises IncompleteRead on a short body; chunked copies don't.
             partial.write_bytes(response.read())
         partial.replace(target)
@@ -42,9 +45,13 @@ class Tables:
         return target
 
     def discard(self, name):
-        """Drop a cached table, e.g. after it turned out to be unreadable."""
-        (self.dir / f"{name}.csv").unlink(missing_ok=True)
-        self._fetched.discard(name)
+        """Drop a table downloaded by this instance that turned out to be bad.
+
+        A copy cached by an earlier run is kept.
+        """
+        if name in self._fetched:
+            (self.dir / f"{name}.csv").unlink(missing_ok=True)
+            self._fetched.discard(name)
 
     def rows(self, name):
         with open(self.path(name), encoding="utf-8", newline="") as handle:
