@@ -2,7 +2,6 @@
 
 import csv
 import re
-import shutil
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -36,8 +35,8 @@ class Tables:
         request = urllib.request.Request(url, headers={"User-Agent": "wago-db2-client"})
         # The URL is always BASE_URL (https) plus a table name.
         with urllib.request.urlopen(request, timeout=300) as response:  # nosec B310
-            with open(partial, "wb") as out:
-                shutil.copyfileobj(response, out)
+            # read() raises IncompleteRead on a short body; chunked copies don't.
+            partial.write_bytes(response.read())
         partial.replace(target)
         self._fetched.add(name)
         return target

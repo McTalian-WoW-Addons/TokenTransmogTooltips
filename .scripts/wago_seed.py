@@ -430,7 +430,7 @@ def main(argv=None):
             f"only generated {sorted(found - known)}, "
             f"only checked in {sorted(known - found)}"
         )
-        return 1 if counts["different"] or problems else 0
+        return 1 if counts["different"] or problems or found != known else 0
 
     print("## Token Data Output\n")
     print("```text")

@@ -1,6 +1,11 @@
 """Offline tests for the wago seed script. Run with `make scripts_test`."""
 
+import http.client
+import io
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import wago
 import wago_seed
@@ -79,6 +84,50 @@ ns._Gear.bf["PALADIN"] = {
     def test_token_group_files_are_ignored(self):
         text = 'ns._Gear.Aberrus["DREADFUL"] = {\n["HELM"] = deathknight["HELM"],\n}'
         self.assertIsNone(wago.parse_gear_file(text))
+
+
+class DownloadTest(unittest.TestCase):
+    def test_short_body_is_not_cached(self):
+        class Socket:
+            def makefile(self, *args):
+                return io.BytesIO(b"HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\nID")
+
+        response = http.client.HTTPResponse(Socket())
+        response.begin()
+        with tempfile.TemporaryDirectory() as cache:
+            with mock.patch("urllib.request.urlopen", return_value=response):
+                with self.assertRaises(http.client.IncompleteRead):
+                    wago.Tables(cache).path("Item")
+            self.assertFalse((Path(cache) / "latest" / "Item.csv").exists())
+
+
+class CompareExitStatusTest(unittest.TestCase):
+    def run_compare(self, generated_ids):
+        tokens = [{"id": i, "slot": "HELM"} for i in generated_ids]
+        counts = {"exact": 1, "appearance": 0, "different": 0}
+        with tempfile.TemporaryDirectory() as raid:
+            (Path(raid) / "tokens.lua").write_text("  [1] = {},\n", encoding="utf-8")
+            with (
+                mock.patch.multiple(
+                    wago_seed,
+                    find_instances=mock.Mock(return_value={}),
+                    find_tokens=mock.Mock(return_value=(tokens, [])),
+                    find_sets=mock.Mock(),
+                    find_set_sources=mock.Mock(),
+                    build_gear=mock.Mock(return_value=({}, [])),
+                    read_existing=mock.Mock(return_value={"key": {}}),
+                    compare=mock.Mock(return_value=(counts, [])),
+                ),
+                mock.patch("sys.stdout", new_callable=io.StringIO),
+            ):
+                return wago_seed.main(["Raid", "--compare", raid])
+
+    def test_matching_tokens_pass(self):
+        self.assertEqual(self.run_compare([1]), 0)
+
+    def test_token_mismatch_fails(self):
+        self.assertEqual(self.run_compare([1, 2]), 1)
+        self.assertEqual(self.run_compare([2]), 1)
 
 
 class CompareTest(unittest.TestCase):
