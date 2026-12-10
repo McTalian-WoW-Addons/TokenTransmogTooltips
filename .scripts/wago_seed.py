@@ -382,6 +382,10 @@ def compare(gear, existing):
                 f"{label}: generated appearance {source['appearance_id']}, "
                 f"checked in {sorted(current)}"
             )
+        elif len(current) > 1:
+            counts["different"] += 1
+            extra = sorted(set(current) - {source["appearance_id"]})
+            differences.append(f"{label}: extra appearances checked in {extra}")
         elif source["source_id"] not in current[source["appearance_id"]]:
             counts["appearance"] += 1
             differences.append(

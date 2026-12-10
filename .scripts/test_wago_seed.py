@@ -180,6 +180,15 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(counts, {"exact": 1, "appearance": 1, "different": 1})
         self.assertEqual(len(differences), 2)
 
+    def test_extra_appearance_is_a_difference(self):
+        gear = {(7, "NORMAL"): {"HELM": ({"appearance_id": 1, "source_id": 10}, [])}}
+        existing = {("MAGE", "NORMAL", "HELM"): {1: [10], 2: [20]}}
+        counts, differences = wago_seed.compare(gear, existing)
+        self.assertEqual(counts, {"exact": 0, "appearance": 0, "different": 1})
+        self.assertEqual(
+            differences, ["MAGE NORMAL HELM: extra appearances checked in [2]"]
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
