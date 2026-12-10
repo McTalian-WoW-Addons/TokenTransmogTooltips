@@ -3,7 +3,9 @@
 import http.client
 import io
 import json
+import tempfile
 import unittest
+from pathlib import Path
 from unittest import mock
 
 import wago_compare
@@ -34,8 +36,12 @@ class ExceptionsFileTest(unittest.TestCase):
         self.assertLessEqual(set(listed), compared)
 
     def test_exceptions_are_per_raid(self):
-        self.assertIn(217316, wago_seed.load_missing_tokens("Aberrus"))
-        self.assertEqual(wago_seed.load_missing_tokens("ManaforgeOmega"), {})
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "exceptions.json"
+            path.write_text('{"Aberrus": {"missing_tokens": {"1": [2]}}}')
+            with mock.patch.object(wago_seed, "EXCEPTIONS", path):
+                self.assertEqual(wago_seed.load_missing_tokens("Aberrus"), {2: "1"})
+                self.assertEqual(wago_seed.load_missing_tokens("ManaforgeOmega"), {})
 
 
 class CompareAllTest(unittest.TestCase):
