@@ -28,6 +28,10 @@ RAIDS = [
     ),
 ]
 
+# Raids that also drop the Awakened tokens, whose data lives in its own directory.
+AWAKENED_RAIDS = {"VaultOfTheIncarnates", "Aberrus", "Amirdrassil"}
+AWAKENED_TOKENS = RAIDS_DIR / "DragonflightAwakened" / "tokens.lua"
+
 TABLES = [
     "ItemEffect",
     "ItemModifiedAppearance",
@@ -94,6 +98,8 @@ def main(argv=None):
         command += ["--compare", str(RAIDS_DIR / directory)]
         if args.build:
             command += ["--build", args.build]
+        if directory in AWAKENED_RAIDS:
+            command += ["--shared-tokens", str(AWAKENED_TOKENS)]
         for instance in instances:
             command += ["--instance", instance]
         # wago_seed exits with a message when a raid can't be looked up.

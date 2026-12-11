@@ -58,6 +58,8 @@ CI also runs `--compare` for every supported raid. Add a new raid to `RAIDS` in 
 make compare_data
 ```
 
+The Awakened tokens drop in three raids and live in `Raids/DragonflightAwakened/`. When comparing one of those raids by hand, add `--shared-tokens TokenTransmogTooltips/Raids/DragonflightAwakened/tokens.lua`.
+
 ### Known exceptions
 
 `.scripts/wago_exceptions.json` lists token IDs that wago has and a raid's data doesn't, per raid, under the issue that explains them:
@@ -65,7 +67,7 @@ make compare_data
 ```json
 {
   "VaultOfTheIncarnates": {
-    "missing_tokens": { "58": [217316, 217317] }
+    "missing_tokens": { "<issue number>": [217316, 217317] }
   }
 }
 ```

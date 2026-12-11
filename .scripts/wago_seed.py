@@ -446,6 +446,12 @@ def main(argv=None):
         metavar="RAID_DIR",
         help="report differences from checked-in data instead of printing it",
     )
+    parser.add_argument(
+        "--shared-tokens",
+        metavar="TOKENS_LUA",
+        help="with --compare, also count the tokens in this file as checked in, "
+        "for tokens that several raids share",
+    )
     args = parser.parse_args(argv)
 
     tables = wago.Tables(args.cache_dir, args.build, args.refresh)
@@ -479,7 +485,10 @@ def main(argv=None):
             f"{counts['different']} different"
         )
         known = set()
-        for path in Path(args.compare).rglob("tokens.lua"):
+        token_files = list(Path(args.compare).rglob("tokens.lua"))
+        if args.shared_tokens:
+            token_files.append(Path(args.shared_tokens))
+        for path in token_files:
             text = path.read_text(encoding="utf-8")
             known |= {int(i) for i in re.findall(r"^\s*\[(\d+)\]\s*=", text, re.M)}
         found = {t["id"] for t in tokens + curios}

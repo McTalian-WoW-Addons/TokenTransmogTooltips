@@ -22,6 +22,7 @@
   <Include file="ForbiddenReach/_index.xml"/>
   <Include file="Aberrus/_index.xml"/>
   <Include file="Amirdrassil/_index.xml"/>
+  <Include file="DragonflightAwakened/_index.xml"/>
   <Include file="NerubArPalace/_index.xml"/>
   <Include file="LiberationOfUndermine/_index.xml"/>
   <Include file="ManaforgeOmega/_index.xml"/>

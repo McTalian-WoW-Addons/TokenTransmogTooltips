@@ -126,7 +126,7 @@ class CoverageProblemsTest(unittest.TestCase):
 
 
 class CompareExitStatusTest(unittest.TestCase):
-    def run_compare(self, generated_ids, slots=wago_seed.SLOTS):
+    def run_compare(self, generated_ids, slots=wago_seed.SLOTS, shared=None):
         # One checked-in token ID, repeated across slots for full coverage.
         tokens = [full_token(i, slot) for i in generated_ids for slot in slots]
         counts = {"exact": 1, "appearance": 0, "different": 0}
@@ -146,7 +146,12 @@ class CompareExitStatusTest(unittest.TestCase):
                 mock.patch("sys.stdout", new_callable=io.StringIO),
                 mock.patch("sys.stderr", new_callable=io.StringIO),
             ):
-                return wago_seed.main(["Raid", "--compare", raid])
+                argv = ["Raid", "--compare", raid]
+                if shared:
+                    path = Path(raid) / "shared.lua"
+                    path.write_text(f"  [{shared}] = {{}},\n", encoding="utf-8")
+                    argv += ["--shared-tokens", str(path)]
+                return wago_seed.main(argv)
 
     def test_matching_tokens_pass(self):
         self.assertEqual(self.run_compare([1]), 0)
@@ -157,6 +162,10 @@ class CompareExitStatusTest(unittest.TestCase):
     def test_token_mismatch_fails(self):
         self.assertEqual(self.run_compare([1, 2]), 1)
         self.assertEqual(self.run_compare([2]), 1)
+
+    def test_shared_tokens_count_as_checked_in(self):
+        self.assertEqual(self.run_compare([1, 2], shared=2), 0)
+        self.assertEqual(self.run_compare([1], shared=2), 1)
 
 
 class CompareTest(unittest.TestCase):
