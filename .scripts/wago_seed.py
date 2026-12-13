@@ -215,12 +215,18 @@ def find_sets(tables, group_name):
         if not difficulty or len(classes) != 1:
             continue
         key = (classes[0], difficulty)
+        patch = int(row["PatchIntroduced"] or 0)
         if key in sets:
-            sys.exit(
-                f"Two sets for {CLASSES[key[0]][0]} {difficulty}: "
-                f"{sets[key]['id']} and {row['ID']}"
-            )
-        sets[key] = {"id": row["ID"], "name": row["Name_lang"]}
+            # A later patch can add extra sets to the same group; the tier set
+            # is the one introduced first.
+            if patch == sets[key]["patch"]:
+                sys.exit(
+                    f"Two sets for {CLASSES[key[0]][0]} {difficulty}: "
+                    f"{sets[key]['id']} and {row['ID']}"
+                )
+            if patch > sets[key]["patch"]:
+                continue
+        sets[key] = {"id": row["ID"], "name": row["Name_lang"], "patch": patch}
     return sets
 
 
