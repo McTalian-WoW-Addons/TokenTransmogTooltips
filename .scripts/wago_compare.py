@@ -26,6 +26,7 @@ RAIDS = [
         "The Voidspire",
         ["The Voidspire", "The Dreamrift", "March on Quel'Danas"],
     ),
+    ("VenomousAbyss", "The Venomous Abyss", []),
 ]
 
 # Raids that also drop the Awakened tokens, whose data lives in its own directory.
