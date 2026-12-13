@@ -4,7 +4,7 @@ WoW retail addon (Lua 5.1 + WoW API): tooltips on raid/open-world gear tokens sh
 
 ## Commands
 
-`make help` lists targets. Checks: `/wow-dev:run-checks`. Only via make: `make build`, `make watch`, `make boot_sim` (simulate client login, catch load errors before checks), `make test-cov` (-> luacov-html/), `make lua_deps`.
+`make help` lists targets. Checks: `/wow-dev:run-checks`. Only via make: `make build`, `make watch`, `make boot_sim` (simulate client login, catch load errors before checks), `make test-cov` (-> luacov-html/), `make lua_deps`. New token data: `/add-token-source`.
 
 ## Conventions
 
@@ -22,4 +22,4 @@ WoW retail addon (Lua 5.1 + WoW API): tooltips on raid/open-world gear tokens sh
 - `.github/docs/testing-guide.md` — writing/validating data tests; in-game verification.
 - `.github/docs/debugging-tools.md` — alpha-only tools; `/dump TTT_Debug`.
 - `.github/docs/environment-setup.md` — wow-ui-source/wow-build-tools setup, branch check.
-- `.github/docs/NEW_RAID_TEMPLATE.md` — template used by the `/new-token` workflow.
+- `.claude/skills/add-token-source/reference.md` — token data patterns and plan schema.
