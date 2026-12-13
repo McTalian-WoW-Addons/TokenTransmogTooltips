@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-scrape_tokens.py — Token Discovery & Contained-Item Scraper for TokenTransmogTooltips.
+wowhead_scrape.py — Token Discovery & Contained-Item Scraper for TokenTransmogTooltips.
 
 PURPOSE:
   Automates the two most tedious manual steps for non-raid token sources:
@@ -11,27 +11,27 @@ PURPOSE:
 
   The output is formatted to plug directly into the TokenTransmogTooltips
   onboarding pipeline:
-  - Token Discovery section of a raid_token_record .md file
+  - Token lines for ingame_parse.py (the add-token-source skill)
   - Item list input for /tttgen Item List mode (CSV format)
 
 USAGE:
   # Mode 1: Scrape token IDs from a Wowhead search results page
-  python3 scrape_tokens.py discover --url "https://www.wowhead.com/items?filter=..."
+  python3 wowhead_scrape.py discover --url "https://www.wowhead.com/items?filter=..."
 
   # Mode 2: Scrape token IDs from a Wowhead item category/subcategory
-  python3 scrape_tokens.py discover --category "Junk" --name-filter "Benthic"
+  python3 wowhead_scrape.py discover --category "Junk" --name-filter "Benthic"
 
   # Mode 3: Fetch "Contains" data for tokens listed in an existing JSONC file
-  python3 scrape_tokens.py contains --input tokens.jsonc --output tokens_with_contains.jsonc
+  python3 wowhead_scrape.py contains --input tokens.jsonc --output tokens_with_contains.jsonc
 
   # Mode 4: Fetch "Contains" data for a single token ID (quick test)
-  python3 scrape_tokens.py contains --item-id 169479
+  python3 wowhead_scrape.py contains --item-id 169479
 
   # Full pipeline: discover tokens, then fetch their contains data
-  python3 scrape_tokens.py pipeline --url "https://www.wowhead.com/items?filter=..." --output result.jsonc
+  python3 wowhead_scrape.py pipeline --url "https://www.wowhead.com/items?filter=..." --output result.jsonc
 
 OUTPUT FORMATS:
-  --format record    (default) Token Discovery format for raid_token_record .md files:
+  --format record    (default) token lines that ingame_parse.py reads:
                      -- [ITEMID] - Token Name - SLOT - Source
   --format tttgen    Item list for /tttgen Item List mode:
                      itemId, ARMOR_TYPE, SLOT
@@ -69,7 +69,7 @@ ARMOR CLASS MAPPING (Wowhead subclass → armor type):
 import argparse
 import json
 import re
-import subprocess
+import subprocess  # nosec B404 - runs curl with fixed arguments
 import sys
 import time
 
@@ -180,7 +180,9 @@ def fetch_url(url):
         url,
     ]
     try:
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        result = subprocess.run(
+            cmd, capture_output=True, text=True, timeout=30
+        )  # nosec B603
     except subprocess.TimeoutExpired:
         print(f"  WARNING: Request timed out for {url}", file=sys.stderr)
         return None
@@ -519,7 +521,7 @@ def fetch_contains_for_file(input_path, output_path):
 
 
 def format_record(tokens):
-    """Format token list as raid_token_record Token Discovery output.
+    """Format token list as token lines that ingame_parse.py reads.
 
     Output format:
       -- [ITEMID] - Token Name - SLOT - Wowhead
