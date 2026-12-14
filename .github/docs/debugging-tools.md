@@ -61,7 +61,7 @@ This document covers the debugging tools and data collection aids available in a
 - Confirm class/appearance/modID relationships
 - Identify duplicate token IDs (addon warns on init if detected)
 
-**Structure**: Matches the data model described in [data-model.instructions.md](../instructions/data-model.instructions.md)
+**Structure**: Matches the data model described in the [add-token-source reference](../../.claude/skills/add-token-source/reference.md)
 
 ### Extract Tokens Button (Dungeon Journal)
 
@@ -93,7 +93,7 @@ TokenID: 12346, Context: MYTHIC, Slot: SHOULDERS, Classes: Death Knight, Demon H
 - The slot detection is best-effort based on tooltip keyword matching
 - Class information is parsed from tooltip text
 
-**When to use**: During the `/new-token` workflow when filling out the "Token Item ID Mapping" section of the raid template.
+**When to use**: In the `/add-token-source` in-game branch, for raids that wago.tools can't seed. Paste the output, one block per difficulty, into the input file that `make generate_ingame` reads.
 
 ### /tttgen Slash Command
 
@@ -109,7 +109,7 @@ TokenID: 12346, Context: MYTHIC, Slot: SHOULDERS, Classes: Death Knight, Demon H
 3. Enter the raid set label (e.g., "The Voidspire") in the text field
 4. Select which inventory slots to include via checkboxes
 5. Click **Generate**
-6. Copy the output and paste it into the token source record
+6. Copy the output into the `/add-token-source` input file
 
 **Usage (Item List mode)**:
 1. Type `/tttgen` in chat — the Token Data Generator window opens
@@ -135,9 +135,9 @@ SLOT, appearanceID, modID
 ...
 ```
 
-**Purpose**: Machine-readable format for the `/plan-token` workflow to consume
+**Purpose**: Machine-readable format that `.scripts/ingame_parse.py` reads
 
-**Headers**: `### CLASS - Set Name - Difficulty` (converted by `/plan-token` to `### TOKENGROUP - CLASS - DIFFICULTY`)
+**Headers**: `### CLASS - Set Name - Difficulty`. For raids, the difficulty must be `Raid Finder`, `Normal`, `Heroic` or `Mythic`.
 
 #### AUDIT Block
 ```
@@ -153,38 +153,18 @@ SLOT, appearanceID, modID
 
 **Pre-selection logic**: The tool attempts to auto-select the best match by comparing set name words with source item names (see [DataGenerator.lua around Line 26](../../TokenTransmogTooltips/DataGenerator.lua) `TokenizeWords` and `GetWordOverlapScore`)
 
-**When to use**: During the `/new-token` workflow after filling token IDs and before running `/plan-token`.
+**When to use**: Before running `make generate_ingame`. `ingame_parse.py` uses the `[X]` lines over the TEMPLATE pick and stops if a slot has no `[X]`.
 
 **Key behaviors**:
 - If an appearance has multiple sources (different items that grant the same appearance), all are listed in the AUDIT block
-- If multiple modIDs are valid for an appearance, they can be kept using `|` separator in the final data
+- If several modIDs are valid for one appearance, mark each of them `[X]`; they all go into the data
 - The TEMPLATE block uses the pre-selected source, but you can change the `[X]` in AUDIT if needed
 
 **Workflow integration**:
-1. User runs `/tttgen` for each relevant set
-2. User pastes RAW OUTPUT into raid template
-3. User reviews AUDIT blocks and marks selections with `[X]`
-4. User runs `/plan-token` to generate PLAN OUTPUT
-5. If any AUDIT block lacks `[X]`, planning halts with blocking issues listed
-
-#### Understanding /tttgen Output Format
-
-The `/tttgen` output includes additional details that help with the `/plan-token` workflow:
-
-**TEMPLATE headers format**: `### CLASS - Set Name - Difficulty`
-- Example: `### MAGE - Mystic Raiment - HEROIC`
-- The `/plan-token` command transforms these into `### TOKENGROUP - CLASS - DIFFICULTY` using the Token Groups & Class Mappings section
-- Example result: `### MYSTIC - MAGE - HEROIC`
-
-**Using appearanceID and modID**:
-- Use `appearanceID` and `modID` from the best candidate source
-- If multiple modIDs are valid for a single appearanceID, keep all using `|` separator (e.g., `12345|12346`)
-- The AUDIT block helps track which source was selected for each appearance
-
-**Pre-selection notes**:
-- In the AUDIT block, mark the chosen source with `[X]` and leave others as `[ ]` for a paper trail
-- The generator pre-selects a candidate by matching set name words with source item names
-- You can change the `[X]` selection if the pre-selected source isn't correct
+1. Run `/tttgen` for each relevant set
+2. Paste the whole output into the `/add-token-source` input file
+3. Review the AUDIT blocks and move `[X]` where the pick is wrong
+4. Run `make generate_ingame` (the skill gives the flags)
 
 #### Item List Mode Output Format
 
@@ -216,14 +196,15 @@ If all items resolve successfully, shows: `All items resolved successfully.`
 1. Collect item IDs from Wowhead, in-game vendors, or quest rewards
 2. Build an item list with armor type and slot for each item
 3. Paste into `/tttgen` Item List mode and generate
-4. Copy the output into the token source record
-5. Run `/plan-token` and `/generate-token` as usual
+4. Paste the output, with the token lines, into the `/add-token-source` input file
+5. Run `make generate_ingame` with `--pattern armor` (the skill gives the flags)
 
 ## Data Collection Workflow Overview
 
 The typical flow for collecting token data:
 
-1. **Token IDs**: Use "Extract Tokens" button in Dungeon Journal (raid) or Wowhead/manual discovery (non-raid)
+0. **Raids from Vault of the Incarnates onward**: skip steps 1–2; `/add-token-source` seeds everything from wago.tools
+1. **Token IDs**: Use "Extract Tokens" button in Dungeon Journal (raid) or `make wowhead_scrape` / manual discovery (non-raid)
 2. **Appearance Data**: Use `/tttgen` — Set Label mode for raid sets, Item List mode for non-raid tokens
 3. **Verification**: Use TTT_Debug global to inspect final data structure
 4. **Testing**: Use Item Context display to verify difficulty detection in-game

@@ -2,8 +2,8 @@
 """Seed raid tier token data from wago.tools, without the game client.
 
 Prints the "Token Data Output" and "Appearance Data Output" blocks of a token
-record, in the same shape as the in-game Extract Tokens button and /tttgen, so
-the /plan-token and /generate-token workflow can consume them unchanged.
+record, in the same shape as the in-game Extract Tokens button and /tttgen.
+--plan-json writes the plan that token_gen.py renders into Raids/.
 
 There is no direct token -> item table, so the mapping is inferred:
 token (classes + slot) -> the raid's transmog set per class and difficulty ->
@@ -215,12 +215,18 @@ def find_sets(tables, group_name):
         if not difficulty or len(classes) != 1:
             continue
         key = (classes[0], difficulty)
+        patch = int(row["PatchIntroduced"] or 0)
         if key in sets:
-            sys.exit(
-                f"Two sets for {CLASSES[key[0]][0]} {difficulty}: "
-                f"{sets[key]['id']} and {row['ID']}"
-            )
-        sets[key] = {"id": row["ID"], "name": row["Name_lang"]}
+            # A later patch can add extra sets to the same group; the tier set
+            # is the one introduced first.
+            if patch == sets[key]["patch"]:
+                sys.exit(
+                    f"Two sets for {CLASSES[key[0]][0]} {difficulty}: "
+                    f"{sets[key]['id']} and {row['ID']}"
+                )
+            if patch > sets[key]["patch"]:
+                continue
+        sets[key] = {"id": row["ID"], "name": row["Name_lang"], "patch": patch}
     return sets
 
 
@@ -426,6 +432,99 @@ def check_tokens(found, checked_in, excused):
     return lines, not (unexpected or extra or stale)
 
 
+def group_names(tokens, renames=None):
+    """{class index tuple: name}, named by the first word most tokens share."""
+    words_by_mask = defaultdict(lambda: defaultdict(int))
+    for token in tokens:
+        words_by_mask[tuple(token["classes"])][token["name"].split()[0]] += 1
+    names = {}
+    for mask, counts in words_by_mask.items():
+        name = max(sorted(counts), key=counts.get)
+        names[mask] = (renames or {}).get(name, name)
+    if len(set(names.values())) != len(names):
+        sys.exit(
+            f"Two token groups share a name: {sorted(names.values())}; use --group-name"
+        )
+    return names
+
+
+def dir_name(set_group):
+    words = re.sub(r"^the\s+", "", set_group, flags=re.IGNORECASE)
+    return "".join(
+        w[:1].upper() + w[1:] for w in re.split(r"[^A-Za-z0-9]+", words) if w
+    )
+
+
+def build_plan(args, tokens, curios, gear, slots, problems, audit):
+    """Plan JSON for token_gen.py."""
+    names = group_names(tokens, dict(r.split("=", 1) for r in args.group_name or []))
+    groups = sorted(
+        (
+            {
+                "key": name.upper(),
+                "name": name,
+                "classes": [CLASSES[i][0] for i in mask],
+            }
+            for mask, name in names.items()
+        ),
+        key=lambda g: g["key"],
+    )
+    by_mask = {tuple(t["classes"]): names[tuple(t["classes"])].upper() for t in tokens}
+    plan_gear = defaultdict(lambda: defaultdict(dict))
+    for (class_index, difficulty), picked in gear.items():
+        for slot, (source, _) in picked.items():
+            plan_gear[CLASSES[class_index][0]][difficulty][slot] = {
+                str(source["appearance_id"]): [source["source_id"]]
+            }
+    instances = args.instance or []
+    if instances == [args.set_group]:
+        instances = []
+    return {
+        "dir": args.dir or dir_name(args.set_group),
+        "pattern": "raid",
+        "difficulties": [key for _, key, _ in DIFFICULTIES],
+        "slots": slots,
+        "groups": groups,
+        "gear": plan_gear,
+        "tokens": [
+            {
+                "id": t["id"],
+                "name": t["name"],
+                "group": by_mask[tuple(t["classes"])],
+                "slot": t["slot"],
+            }
+            for t in tokens
+        ],
+        "curios": curios,
+        "wago": {"set_group": args.set_group, "instances": instances},
+        "warnings": problems,
+        "audit": audit,
+    }
+
+
+def find_matches(tables, text):
+    """Journal instances and transmog set groups whose name contains text."""
+    needle = text.lower()
+    lines = ["Journal instances:"]
+    for row in tables.rows("JournalInstance"):
+        if needle in row["Name_lang"].lower():
+            lines.append(f"  {row['ID']}: {row['Name_lang']}")
+    sets = defaultdict(list)
+    for row in tables.rows("TransmogSet"):
+        sets[row["TransmogSetGroupID"]].append(row)
+    lines.append("Transmog set groups (sets, patches, sample):")
+    for row in tables.rows("TransmogSetGroup"):
+        if needle in row["Name_lang"].lower():
+            members = sets.get(row["ID"], [])
+            patches = sorted({m["PatchIntroduced"] for m in members})
+            sample = members[0]["Name_lang"] if members else "-"
+            lines.append(
+                f"  {row['ID']}: {row['Name_lang']} ({len(members)} sets, "
+                f"patches {', '.join(patches) or '-'}, e.g. {sample})"
+            )
+    return "\n".join(lines)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument(
@@ -452,9 +551,25 @@ def main(argv=None):
         help="with --compare, also count the tokens in this file as checked in, "
         "for tokens that several raids share",
     )
+    parser.add_argument(
+        "--find",
+        action="store_true",
+        help="list journal instances and set groups whose name contains SET_GROUP",
+    )
+    parser.add_argument("--plan-json", metavar="OUT", help="write a token_gen.py plan")
+    parser.add_argument("--dir", help="with --plan-json, folder under Raids/")
+    parser.add_argument(
+        "--group-name",
+        action="append",
+        metavar="WORD=NAME",
+        help="with --plan-json, rename a token group derived from token names",
+    )
     args = parser.parse_args(argv)
 
     tables = wago.Tables(args.cache_dir, args.build, args.refresh)
+    if args.find:
+        print(find_matches(tables, args.set_group))
+        return 0
     instances = find_instances(tables, args.instance or [args.set_group])
     tokens, curios = find_tokens(tables, set(instances))
     if not tokens:
@@ -496,6 +611,17 @@ def main(argv=None):
         lines, tokens_ok = check_tokens(found, known, excused)
         print("\n".join(lines))
         return 1 if counts["different"] or problems or not tokens_ok else 0
+
+    if args.plan_json:
+        audit = render_appearances(args.set_group, sets, gear, slots).split(
+            "## AUDIT", 1
+        )[1]
+        plan = build_plan(args, tokens, curios, gear, slots, problems, audit.strip())
+        Path(args.plan_json).write_text(
+            json.dumps(plan, indent=2) + "\n", encoding="utf-8"
+        )
+        print(f"wrote {args.plan_json}")
+        return 1 if problems else 0
 
     print("## Token Data Output\n")
     print("```text")

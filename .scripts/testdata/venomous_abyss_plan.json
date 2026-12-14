@@ -1,0 +1,1074 @@
+{
+  "dir": "VenomousAbyss",
+  "pattern": "raid",
+  "difficulties": ["RAID_FINDER", "NORMAL", "HEROIC", "MYTHIC"],
+  "slots": ["HELM", "SHOULDERS", "CHEST", "GAUNTLETS", "LEGGINGS"],
+  "groups": [
+    {
+      "key": "VENOMCAST",
+      "name": "Venomcast",
+      "classes": ["HUNTER", "SHAMAN", "EVOKER"]
+    },
+    {
+      "key": "VENOMCURED",
+      "name": "Venomcured",
+      "classes": ["ROGUE", "MONK", "DRUID", "DEMONHUNTER"]
+    },
+    {
+      "key": "VENOMFORGED",
+      "name": "Venomforged",
+      "classes": ["WARRIOR", "PALADIN", "DEATHKNIGHT"]
+    },
+    {
+      "key": "VENOMWOVEN",
+      "name": "Venomwoven",
+      "classes": ["PRIEST", "MAGE", "WARLOCK"]
+    }
+  ],
+  "gear": {
+    "WARRIOR": {
+      "RAID_FINDER": {
+        "HELM": {
+          "127988": [306685]
+        },
+        "SHOULDERS": {
+          "127989": [306669]
+        },
+        "CHEST": {
+          "127990": [306709]
+        },
+        "GAUNTLETS": {
+          "127994": [306693]
+        },
+        "LEGGINGS": {
+          "127991": [306677]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "127961": [306684]
+        },
+        "SHOULDERS": {
+          "127962": [306668]
+        },
+        "CHEST": {
+          "127963": [306708]
+        },
+        "GAUNTLETS": {
+          "127967": [306692]
+        },
+        "LEGGINGS": {
+          "127964": [306676]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "127979": [306686]
+        },
+        "SHOULDERS": {
+          "127980": [306670]
+        },
+        "CHEST": {
+          "127981": [306710]
+        },
+        "GAUNTLETS": {
+          "127985": [306694]
+        },
+        "LEGGINGS": {
+          "127982": [306678]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "127999": [306687]
+        },
+        "SHOULDERS": {
+          "128000": [306671]
+        },
+        "CHEST": {
+          "127954": [306711]
+        },
+        "GAUNTLETS": {
+          "127958": [306695]
+        },
+        "LEGGINGS": {
+          "127955": [306679]
+        }
+      }
+    },
+    "PALADIN": {
+      "RAID_FINDER": {
+        "HELM": {
+          "133498": [306757]
+        },
+        "SHOULDERS": {
+          "133499": [306741]
+        },
+        "CHEST": {
+          "133500": [306781]
+        },
+        "GAUNTLETS": {
+          "133504": [306765]
+        },
+        "LEGGINGS": {
+          "133501": [306749]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "133471": [306756]
+        },
+        "SHOULDERS": {
+          "133472": [306740]
+        },
+        "CHEST": {
+          "133473": [306780]
+        },
+        "GAUNTLETS": {
+          "133477": [306764]
+        },
+        "LEGGINGS": {
+          "133474": [306748]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "133462": [306758]
+        },
+        "SHOULDERS": {
+          "133463": [306742]
+        },
+        "CHEST": {
+          "133464": [306782]
+        },
+        "GAUNTLETS": {
+          "133468": [306766]
+        },
+        "LEGGINGS": {
+          "133465": [306750]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "133520": [306759]
+        },
+        "SHOULDERS": {
+          "133521": [306743]
+        },
+        "CHEST": {
+          "133482": [306783]
+        },
+        "GAUNTLETS": {
+          "133486": [306767]
+        },
+        "LEGGINGS": {
+          "133483": [306751]
+        }
+      }
+    },
+    "HUNTER": {
+      "RAID_FINDER": {
+        "HELM": {
+          "128047": [306973]
+        },
+        "SHOULDERS": {
+          "128045": [306957]
+        },
+        "CHEST": {
+          "128046": [306997]
+        },
+        "GAUNTLETS": {
+          "128051": [306981]
+        },
+        "LEGGINGS": {
+          "128048": [306965]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "128056": [306972]
+        },
+        "SHOULDERS": {
+          "128054": [306956]
+        },
+        "CHEST": {
+          "128055": [306996]
+        },
+        "GAUNTLETS": {
+          "128060": [306980]
+        },
+        "LEGGINGS": {
+          "128057": [306964]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "128038": [306974]
+        },
+        "SHOULDERS": {
+          "128036": [306958]
+        },
+        "CHEST": {
+          "128037": [306998]
+        },
+        "GAUNTLETS": {
+          "128042": [306982]
+        },
+        "LEGGINGS": {
+          "128039": [306966]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "128074": [306975]
+        },
+        "SHOULDERS": {
+          "128063": [306959]
+        },
+        "CHEST": {
+          "128010": [306999]
+        },
+        "GAUNTLETS": {
+          "128015": [306983]
+        },
+        "LEGGINGS": {
+          "128012": [306967]
+        }
+      }
+    },
+    "ROGUE": {
+      "RAID_FINDER": {
+        "HELM": {
+          "129792": [307117]
+        },
+        "SHOULDERS": {
+          "129784": [307101]
+        },
+        "CHEST": {
+          "129785": [307141]
+        },
+        "GAUNTLETS": {
+          "129789": [307125]
+        },
+        "LEGGINGS": {
+          "129786": [307109]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "129810": [307116]
+        },
+        "SHOULDERS": {
+          "129802": [307100]
+        },
+        "CHEST": {
+          "129803": [307140]
+        },
+        "GAUNTLETS": {
+          "129807": [307124]
+        },
+        "LEGGINGS": {
+          "129804": [307108]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "129837": [307118]
+        },
+        "SHOULDERS": {
+          "129829": [307102]
+        },
+        "CHEST": {
+          "129830": [307142]
+        },
+        "GAUNTLETS": {
+          "129834": [307126]
+        },
+        "LEGGINGS": {
+          "129831": [307110]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "129842": [307119]
+        },
+        "SHOULDERS": {
+          "129843": [307103]
+        },
+        "CHEST": {
+          "129794": [307143]
+        },
+        "GAUNTLETS": {
+          "129845": [307127]
+        },
+        "LEGGINGS": {
+          "129795": [307111]
+        }
+      }
+    },
+    "PRIEST": {
+      "RAID_FINDER": {
+        "HELM": {
+          "129547": [307477]
+        },
+        "SHOULDERS": {
+          "129548": [307461]
+        },
+        "CHEST": {
+          "129549": [307501]
+        },
+        "GAUNTLETS": {
+          "129554": [307485]
+        },
+        "LEGGINGS": {
+          "129551": [307469]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "129499": [307476]
+        },
+        "SHOULDERS": {
+          "129500": [307460]
+        },
+        "CHEST": {
+          "129501": [307500]
+        },
+        "GAUNTLETS": {
+          "129506": [307484]
+        },
+        "LEGGINGS": {
+          "129503": [307468]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "129559": [307478]
+        },
+        "SHOULDERS": {
+          "129560": [307462]
+        },
+        "CHEST": {
+          "129561": [307502]
+        },
+        "GAUNTLETS": {
+          "129566": [307486]
+        },
+        "LEGGINGS": {
+          "129563": [307470]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "129521": [307479]
+        },
+        "SHOULDERS": {
+          "129522": [307463]
+        },
+        "CHEST": {
+          "129513": [307503]
+        },
+        "GAUNTLETS": {
+          "129518": [307487]
+        },
+        "LEGGINGS": {
+          "129515": [307471]
+        }
+      }
+    },
+    "DEATHKNIGHT": {
+      "RAID_FINDER": {
+        "HELM": {
+          "131868": [306829]
+        },
+        "SHOULDERS": {
+          "131869": [306813]
+        },
+        "CHEST": {
+          "131870": [306853]
+        },
+        "GAUNTLETS": {
+          "131874": [306837]
+        },
+        "LEGGINGS": {
+          "131871": [306821]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "131877": [306828]
+        },
+        "SHOULDERS": {
+          "131878": [306812]
+        },
+        "CHEST": {
+          "131879": [306852]
+        },
+        "GAUNTLETS": {
+          "131883": [306836]
+        },
+        "LEGGINGS": {
+          "131880": [306820]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "131832": [306830]
+        },
+        "SHOULDERS": {
+          "131833": [306814]
+        },
+        "CHEST": {
+          "131834": [306854]
+        },
+        "GAUNTLETS": {
+          "131838": [306838]
+        },
+        "LEGGINGS": {
+          "131835": [306822]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "131892": [306831]
+        },
+        "SHOULDERS": {
+          "131893": [306815]
+        },
+        "CHEST": {
+          "131861": [306855]
+        },
+        "GAUNTLETS": {
+          "131865": [306839]
+        },
+        "LEGGINGS": {
+          "131862": [306823]
+        }
+      }
+    },
+    "SHAMAN": {
+      "RAID_FINDER": {
+        "HELM": {
+          "133120": [306901]
+        },
+        "SHOULDERS": {
+          "133121": [306885]
+        },
+        "CHEST": {
+          "133119": [306924]
+        },
+        "GAUNTLETS": {
+          "133125": [306909]
+        },
+        "LEGGINGS": {
+          "133122": [306892]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "133102": [306900]
+        },
+        "SHOULDERS": {
+          "133103": [306884]
+        },
+        "CHEST": {
+          "133101": [306925]
+        },
+        "GAUNTLETS": {
+          "133107": [306908]
+        },
+        "LEGGINGS": {
+          "133104": [306893]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "133111": [306902]
+        },
+        "SHOULDERS": {
+          "133112": [306886]
+        },
+        "CHEST": {
+          "133110": [306926]
+        },
+        "GAUNTLETS": {
+          "133116": [306910]
+        },
+        "LEGGINGS": {
+          "133113": [306894]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "133128": [306903]
+        },
+        "SHOULDERS": {
+          "133129": [306887]
+        },
+        "CHEST": {
+          "133074": [306927]
+        },
+        "GAUNTLETS": {
+          "133080": [306911]
+        },
+        "LEGGINGS": {
+          "133077": [306895]
+        }
+      }
+    },
+    "MAGE": {
+      "RAID_FINDER": {
+        "HELM": {
+          "133567": [307549]
+        },
+        "SHOULDERS": {
+          "133568": [307533]
+        },
+        "CHEST": {
+          "133575": [307573]
+        },
+        "GAUNTLETS": {
+          "133572": [307557]
+        },
+        "LEGGINGS": {
+          "133569": [307541]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "133549": [307548]
+        },
+        "SHOULDERS": {
+          "133550": [307532]
+        },
+        "CHEST": {
+          "133557": [307572]
+        },
+        "GAUNTLETS": {
+          "133554": [307556]
+        },
+        "LEGGINGS": {
+          "133551": [307540]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "133594": [307550]
+        },
+        "SHOULDERS": {
+          "133595": [307534]
+        },
+        "CHEST": {
+          "133602": [307574]
+        },
+        "GAUNTLETS": {
+          "133599": [307558]
+        },
+        "LEGGINGS": {
+          "133596": [307542]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "133611": [307551]
+        },
+        "SHOULDERS": {
+          "133612": [307535]
+        },
+        "CHEST": {
+          "133593": [307575]
+        },
+        "GAUNTLETS": {
+          "133590": [307559]
+        },
+        "LEGGINGS": {
+          "133587": [307543]
+        }
+      }
+    },
+    "WARLOCK": {
+      "RAID_FINDER": {
+        "HELM": {
+          "128969": [307405]
+        },
+        "SHOULDERS": {
+          "128970": [307389]
+        },
+        "CHEST": {
+          "128977": [307429]
+        },
+        "GAUNTLETS": {
+          "128974": [307413]
+        },
+        "LEGGINGS": {
+          "128971": [307397]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "128978": [307404]
+        },
+        "SHOULDERS": {
+          "128979": [307388]
+        },
+        "CHEST": {
+          "128986": [307428]
+        },
+        "GAUNTLETS": {
+          "128983": [307412]
+        },
+        "LEGGINGS": {
+          "128980": [307396]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "128987": [307406]
+        },
+        "SHOULDERS": {
+          "128988": [307390]
+        },
+        "CHEST": {
+          "128995": [307430]
+        },
+        "GAUNTLETS": {
+          "128992": [307414]
+        },
+        "LEGGINGS": {
+          "128989": [307398]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "129029": [307407]
+        },
+        "SHOULDERS": {
+          "129030": [307391]
+        },
+        "CHEST": {
+          "129004": [307431]
+        },
+        "GAUNTLETS": {
+          "129001": [307415]
+        },
+        "LEGGINGS": {
+          "128998": [307399]
+        }
+      }
+    },
+    "MONK": {
+      "RAID_FINDER": {
+        "HELM": {
+          "128242": [307189]
+        },
+        "SHOULDERS": {
+          "128243": [307173]
+        },
+        "CHEST": {
+          "128244": [307213]
+        },
+        "GAUNTLETS": {
+          "128248": [307197]
+        },
+        "LEGGINGS": {
+          "128245": [307181]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "128215": [307188]
+        },
+        "SHOULDERS": {
+          "128216": [307172]
+        },
+        "CHEST": {
+          "128217": [307212]
+        },
+        "GAUNTLETS": {
+          "128221": [307196]
+        },
+        "LEGGINGS": {
+          "128218": [307180]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "128260": [307190]
+        },
+        "SHOULDERS": {
+          "128261": [307174]
+        },
+        "CHEST": {
+          "128262": [307214]
+        },
+        "GAUNTLETS": {
+          "128266": [307198]
+        },
+        "LEGGINGS": {
+          "128263": [307182]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "128271": [307191]
+        },
+        "SHOULDERS": {
+          "128272": [307175]
+        },
+        "CHEST": {
+          "128226": [307215]
+        },
+        "GAUNTLETS": {
+          "128230": [307199]
+        },
+        "LEGGINGS": {
+          "128227": [307183]
+        }
+      }
+    },
+    "DRUID": {
+      "RAID_FINDER": {
+        "HELM": {
+          "133881": [307261]
+        },
+        "SHOULDERS": {
+          "133882": [307245]
+        },
+        "CHEST": {
+          "133889": [307285]
+        },
+        "GAUNTLETS": {
+          "133886": [307269]
+        },
+        "LEGGINGS": {
+          "133883": [307253]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "133845": [307260]
+        },
+        "SHOULDERS": {
+          "133846": [307244]
+        },
+        "CHEST": {
+          "133853": [307284]
+        },
+        "GAUNTLETS": {
+          "133850": [307268]
+        },
+        "LEGGINGS": {
+          "133847": [307252]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "133836": [307262]
+        },
+        "SHOULDERS": {
+          "133837": [307246]
+        },
+        "CHEST": {
+          "133844": [307286]
+        },
+        "GAUNTLETS": {
+          "133841": [307270]
+        },
+        "LEGGINGS": {
+          "133838": [307254]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "133896": [307263]
+        },
+        "SHOULDERS": {
+          "133897": [307247]
+        },
+        "CHEST": {
+          "133871": [307287]
+        },
+        "GAUNTLETS": {
+          "133868": [307271]
+        },
+        "LEGGINGS": {
+          "133865": [307255]
+        }
+      }
+    },
+    "DEMONHUNTER": {
+      "RAID_FINDER": {
+        "HELM": {
+          "131513": [307333]
+        },
+        "SHOULDERS": {
+          "131514": [307317]
+        },
+        "CHEST": {
+          "131515": [307357]
+        },
+        "GAUNTLETS": {
+          "131519": [307341]
+        },
+        "LEGGINGS": {
+          "131516": [307325]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "131531": [307332]
+        },
+        "SHOULDERS": {
+          "131532": [307316]
+        },
+        "CHEST": {
+          "131533": [307356]
+        },
+        "GAUNTLETS": {
+          "131537": [307340]
+        },
+        "LEGGINGS": {
+          "131534": [307324]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "131495": [307334]
+        },
+        "SHOULDERS": {
+          "131496": [307318]
+        },
+        "CHEST": {
+          "131497": [307358]
+        },
+        "GAUNTLETS": {
+          "131501": [307342]
+        },
+        "LEGGINGS": {
+          "131498": [307326]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "131486": [307335]
+        },
+        "SHOULDERS": {
+          "131540": [307319]
+        },
+        "CHEST": {
+          "131488": [307359]
+        },
+        "GAUNTLETS": {
+          "131492": [307343]
+        },
+        "LEGGINGS": {
+          "131489": [307327]
+        }
+      }
+    },
+    "EVOKER": {
+      "RAID_FINDER": {
+        "HELM": {
+          "131729": [307045]
+        },
+        "SHOULDERS": {
+          "131730": [307029]
+        },
+        "CHEST": {
+          "131731": [307069]
+        },
+        "GAUNTLETS": {
+          "131735": [307053]
+        },
+        "LEGGINGS": {
+          "131732": [307037]
+        }
+      },
+      "NORMAL": {
+        "HELM": {
+          "131702": [307044]
+        },
+        "SHOULDERS": {
+          "131703": [307028]
+        },
+        "CHEST": {
+          "131704": [307068]
+        },
+        "GAUNTLETS": {
+          "131708": [307052]
+        },
+        "LEGGINGS": {
+          "131705": [307036]
+        }
+      },
+      "HEROIC": {
+        "HELM": {
+          "131720": [307046]
+        },
+        "SHOULDERS": {
+          "131721": [307030]
+        },
+        "CHEST": {
+          "131722": [307070]
+        },
+        "GAUNTLETS": {
+          "131726": [307054]
+        },
+        "LEGGINGS": {
+          "131723": [307038]
+        }
+      },
+      "MYTHIC": {
+        "HELM": {
+          "131762": [307047]
+        },
+        "SHOULDERS": {
+          "131763": [307031]
+        },
+        "CHEST": {
+          "131764": [307071]
+        },
+        "GAUNTLETS": {
+          "131744": [307055]
+        },
+        "LEGGINGS": {
+          "131741": [307039]
+        }
+      }
+    }
+  },
+  "tokens": [
+    {
+      "id": 270910,
+      "name": "Venomwoven Idol",
+      "group": "VENOMWOVEN",
+      "slot": "GAUNTLETS"
+    },
+    {
+      "id": 270911,
+      "name": "Venomcured Idol",
+      "group": "VENOMCURED",
+      "slot": "GAUNTLETS"
+    },
+    {
+      "id": 270912,
+      "name": "Venomcast Idol",
+      "group": "VENOMCAST",
+      "slot": "GAUNTLETS"
+    },
+    {
+      "id": 270913,
+      "name": "Venomforged Idol",
+      "group": "VENOMFORGED",
+      "slot": "GAUNTLETS"
+    },
+    {
+      "id": 270914,
+      "name": "Venomwoven Effigy",
+      "group": "VENOMWOVEN",
+      "slot": "HELM"
+    },
+    {
+      "id": 270915,
+      "name": "Venomcured Effigy",
+      "group": "VENOMCURED",
+      "slot": "HELM"
+    },
+    {
+      "id": 270916,
+      "name": "Venomcast Effigy",
+      "group": "VENOMCAST",
+      "slot": "HELM"
+    },
+    {
+      "id": 270917,
+      "name": "Venomforged Effigy",
+      "group": "VENOMFORGED",
+      "slot": "HELM"
+    },
+    {
+      "id": 270918,
+      "name": "Venomwoven Relic",
+      "group": "VENOMWOVEN",
+      "slot": "LEGGINGS"
+    },
+    {
+      "id": 270919,
+      "name": "Venomcured Relic",
+      "group": "VENOMCURED",
+      "slot": "LEGGINGS"
+    },
+    {
+      "id": 270920,
+      "name": "Venomcast Relic",
+      "group": "VENOMCAST",
+      "slot": "LEGGINGS"
+    },
+    {
+      "id": 270921,
+      "name": "Venomforged Relic",
+      "group": "VENOMFORGED",
+      "slot": "LEGGINGS"
+    },
+    {
+      "id": 270922,
+      "name": "Venomwoven Remnant",
+      "group": "VENOMWOVEN",
+      "slot": "SHOULDERS"
+    },
+    {
+      "id": 270923,
+      "name": "Venomcured Remnant",
+      "group": "VENOMCURED",
+      "slot": "SHOULDERS"
+    },
+    {
+      "id": 270924,
+      "name": "Venomcast Remnant",
+      "group": "VENOMCAST",
+      "slot": "SHOULDERS"
+    },
+    {
+      "id": 270925,
+      "name": "Venomforged Remnant",
+      "group": "VENOMFORGED",
+      "slot": "SHOULDERS"
+    },
+    {
+      "id": 270926,
+      "name": "Venomwoven Icon",
+      "group": "VENOMWOVEN",
+      "slot": "CHEST"
+    },
+    {
+      "id": 270927,
+      "name": "Venomcured Icon",
+      "group": "VENOMCURED",
+      "slot": "CHEST"
+    },
+    {
+      "id": 270928,
+      "name": "Venomcast Icon",
+      "group": "VENOMCAST",
+      "slot": "CHEST"
+    },
+    {
+      "id": 270929,
+      "name": "Venomforged Icon",
+      "group": "VENOMFORGED",
+      "slot": "CHEST"
+    }
+  ],
+  "curios": [
+    {
+      "id": 270909,
+      "name": "Slumbering Coil Curio"
+    }
+  ],
+  "wago": {
+    "set_group": "The Venomous Abyss",
+    "instances": []
+  },
+  "warnings": [],
+  "audit": "### WARRIOR - Jade Warlord's Dominion - Raid Finder - HELM\n[X] sourceIndex=1, setID=5885, appearanceID=127988, modID=306685, name=Tempered Horns of the Jade Warlord\n[ ] sourceIndex=2, setID=5885, appearanceID=127988, modID=311835, name=Corroded Hulk's Skullcap\n\n### WARRIOR - Jade Warlord's Dominion - Raid Finder - CHEST\n[ ] sourceIndex=1, setID=5885, appearanceID=127990, modID=304374, name=Reckless Spirit Breastplate\n[X] sourceIndex=2, setID=5885, appearanceID=127990, modID=306709, name=Cuirass of the Jade Warlord\n\n### WARRIOR - Jade Warlord's Dominion - Raid Finder - LEGGINGS\n[ ] sourceIndex=1, setID=5885, appearanceID=127991, modID=304382, name=Venom Warden's Greaves\n[X] sourceIndex=2, setID=5885, appearanceID=127991, modID=306677, name=Greaves of the Jade Warlord\n\n### WARRIOR - Jade Warlord's Dominion - Normal - HELM\n[X] sourceIndex=1, setID=5886, appearanceID=127961, modID=306684, name=Tempered Horns of the Jade Warlord\n[ ] sourceIndex=2, setID=5886, appearanceID=127961, modID=311836, name=Corroded Hulk's Skullcap\n\n### WARRIOR - Jade Warlord's Dominion - Normal - CHEST\n[ ] sourceIndex=1, setID=5886, appearanceID=127963, modID=304373, name=Reckless Spirit Breastplate\n[X] sourceIndex=2, setID=5886, appearanceID=127963, modID=306708, name=Cuirass of the Jade Warlord\n\n### WARRIOR - Jade Warlord's Dominion - Normal - LEGGINGS\n[ ] sourceIndex=1, setID=5886, appearanceID=127964, modID=304381, name=Venom Warden's Greaves\n[X] sourceIndex=2, setID=5886, appearanceID=127964, modID=306676, name=Greaves of the Jade Warlord\n\n### WARRIOR - Jade Warlord's Dominion - Heroic - HELM\n[X] sourceIndex=1, setID=5887, appearanceID=127979, modID=306686, name=Tempered Horns of the Jade Warlord\n[ ] sourceIndex=2, setID=5887, appearanceID=127979, modID=311837, name=Corroded Hulk's Skullcap\n\n### WARRIOR - Jade Warlord's Dominion - Heroic - CHEST\n[ ] sourceIndex=1, setID=5887, appearanceID=127981, modID=304375, name=Reckless Spirit Breastplate\n[X] sourceIndex=2, setID=5887, appearanceID=127981, modID=306710, name=Cuirass of the Jade Warlord\n\n### WARRIOR - Jade Warlord's Dominion - Heroic - LEGGINGS\n[ ] sourceIndex=1, setID=5887, appearanceID=127982, modID=304383, name=Venom Warden's Greaves\n[X] sourceIndex=2, setID=5887, appearanceID=127982, modID=306678, name=Greaves of the Jade Warlord\n\n### WARRIOR - Jade Warlord's Dominion - Mythic - HELM\n[X] sourceIndex=1, setID=5888, appearanceID=127999, modID=306687, name=Tempered Horns of the Jade Warlord\n[ ] sourceIndex=2, setID=5888, appearanceID=127999, modID=311838, name=Corroded Hulk's Skullcap\n\n### WARRIOR - Jade Warlord's Dominion - Mythic - CHEST\n[ ] sourceIndex=1, setID=5888, appearanceID=127954, modID=304376, name=Reckless Spirit Breastplate\n[X] sourceIndex=2, setID=5888, appearanceID=127954, modID=306711, name=Cuirass of the Jade Warlord\n\n### WARRIOR - Jade Warlord's Dominion - Mythic - LEGGINGS\n[ ] sourceIndex=1, setID=5888, appearanceID=127955, modID=304384, name=Venom Warden's Greaves\n[X] sourceIndex=2, setID=5888, appearanceID=127955, modID=306679, name=Greaves of the Jade Warlord\n\n### PALADIN - Radiance of the Consecrated Flame - Raid Finder - SHOULDERS\n[ ] sourceIndex=1, setID=5865, appearanceID=133499, modID=304390, name=Swelling Sea Spaulders\n[X] sourceIndex=2, setID=5865, appearanceID=133499, modID=306741, name=Pauldrons of the Consecrated Flame\n\n### PALADIN - Radiance of the Consecrated Flame - Raid Finder - GAUNTLETS\n[ ] sourceIndex=1, setID=5865, appearanceID=133504, modID=304366, name=Scaleplate Strangulators\n[X] sourceIndex=2, setID=5865, appearanceID=133504, modID=306765, name=Gauntlets of the Consecrated Flame\n\n### PALADIN - Radiance of the Consecrated Flame - Normal - SHOULDERS\n[ ] sourceIndex=1, setID=5866, appearanceID=133472, modID=304389, name=Swelling Sea Spaulders\n[X] sourceIndex=2, setID=5866, appearanceID=133472, modID=306740, name=Pauldrons of the Consecrated Flame\n\n### PALADIN - Radiance of the Consecrated Flame - Normal - GAUNTLETS\n[ ] sourceIndex=1, setID=5866, appearanceID=133477, modID=304365, name=Scaleplate Strangulators\n[X] sourceIndex=2, setID=5866, appearanceID=133477, modID=306764, name=Gauntlets of the Consecrated Flame\n\n### PALADIN - Radiance of the Consecrated Flame - Heroic - SHOULDERS\n[ ] sourceIndex=1, setID=5867, appearanceID=133463, modID=304391, name=Swelling Sea Spaulders\n[X] sourceIndex=2, setID=5867, appearanceID=133463, modID=306742, name=Pauldrons of the Consecrated Flame\n\n### PALADIN - Radiance of the Consecrated Flame - Heroic - GAUNTLETS\n[ ] sourceIndex=1, setID=5867, appearanceID=133468, modID=304367, name=Scaleplate Strangulators\n[X] sourceIndex=2, setID=5867, appearanceID=133468, modID=306766, name=Gauntlets of the Consecrated Flame\n\n### PALADIN - Radiance of the Consecrated Flame - Mythic - SHOULDERS\n[ ] sourceIndex=1, setID=5868, appearanceID=133521, modID=304392, name=Swelling Sea Spaulders\n[X] sourceIndex=2, setID=5868, appearanceID=133521, modID=306743, name=Pauldrons of the Consecrated Flame\n\n### PALADIN - Radiance of the Consecrated Flame - Mythic - GAUNTLETS\n[ ] sourceIndex=1, setID=5868, appearanceID=133486, modID=304368, name=Scaleplate Strangulators\n[X] sourceIndex=2, setID=5868, appearanceID=133486, modID=306767, name=Gauntlets of the Consecrated Flame\n\n### HUNTER - Skulking Viper's Ambush - Raid Finder - HELM\n[ ] sourceIndex=1, setID=5853, appearanceID=128047, modID=306627, name=Crushing Coiler Coif\n[X] sourceIndex=2, setID=5853, appearanceID=128047, modID=306973, name=Skulking Viper's Weeping Fangs\n\n### HUNTER - Skulking Viper's Ambush - Raid Finder - CHEST\n[ ] sourceIndex=1, setID=5853, appearanceID=128046, modID=304378, name=Ophidian Fangmail\n[X] sourceIndex=2, setID=5853, appearanceID=128046, modID=306997, name=Skulking Viper's Scuteplate\n\n### HUNTER - Skulking Viper's Ambush - Raid Finder - GAUNTLETS\n[X] sourceIndex=1, setID=5853, appearanceID=128051, modID=306981, name=Skulking Viper's Hidepiercers\n[ ] sourceIndex=2, setID=5853, appearanceID=128051, modID=311827, name=Aberrant Commander's Gauntlets\n\n### HUNTER - Skulking Viper's Ambush - Normal - HELM\n[ ] sourceIndex=1, setID=5854, appearanceID=128056, modID=306626, name=Crushing Coiler Coif\n[X] sourceIndex=2, setID=5854, appearanceID=128056, modID=306972, name=Skulking Viper's Weeping Fangs\n\n### HUNTER - Skulking Viper's Ambush - Normal - CHEST\n[ ] sourceIndex=1, setID=5854, appearanceID=128055, modID=304377, name=Ophidian Fangmail\n[X] sourceIndex=2, setID=5854, appearanceID=128055, modID=306996, name=Skulking Viper's Scuteplate\n\n### HUNTER - Skulking Viper's Ambush - Normal - GAUNTLETS\n[X] sourceIndex=1, setID=5854, appearanceID=128060, modID=306980, name=Skulking Viper's Hidepiercers\n[ ] sourceIndex=2, setID=5854, appearanceID=128060, modID=311828, name=Aberrant Commander's Gauntlets\n\n### HUNTER - Skulking Viper's Ambush - Heroic - HELM\n[ ] sourceIndex=1, setID=5855, appearanceID=128038, modID=306628, name=Crushing Coiler Coif\n[X] sourceIndex=2, setID=5855, appearanceID=128038, modID=306974, name=Skulking Viper's Weeping Fangs\n\n### HUNTER - Skulking Viper's Ambush - Heroic - CHEST\n[ ] sourceIndex=1, setID=5855, appearanceID=128037, modID=304379, name=Ophidian Fangmail\n[X] sourceIndex=2, setID=5855, appearanceID=128037, modID=306998, name=Skulking Viper's Scuteplate\n\n### HUNTER - Skulking Viper's Ambush - Heroic - GAUNTLETS\n[X] sourceIndex=1, setID=5855, appearanceID=128042, modID=306982, name=Skulking Viper's Hidepiercers\n[ ] sourceIndex=2, setID=5855, appearanceID=128042, modID=311829, name=Aberrant Commander's Gauntlets\n\n### HUNTER - Skulking Viper's Ambush - Mythic - HELM\n[ ] sourceIndex=1, setID=5856, appearanceID=128074, modID=306629, name=Crushing Coiler Coif\n[X] sourceIndex=2, setID=5856, appearanceID=128074, modID=306975, name=Skulking Viper's Weeping Fangs\n\n### HUNTER - Skulking Viper's Ambush - Mythic - CHEST\n[ ] sourceIndex=1, setID=5856, appearanceID=128010, modID=304380, name=Ophidian Fangmail\n[X] sourceIndex=2, setID=5856, appearanceID=128010, modID=306999, name=Skulking Viper's Scuteplate\n\n### HUNTER - Skulking Viper's Ambush - Mythic - GAUNTLETS\n[X] sourceIndex=1, setID=5856, appearanceID=128015, modID=306983, name=Skulking Viper's Hidepiercers\n[ ] sourceIndex=2, setID=5856, appearanceID=128015, modID=311830, name=Aberrant Commander's Gauntlets\n\n### ROGUE - Chosen Bloodslayer's Hexweave - Raid Finder - HELM\n[ ] sourceIndex=1, setID=5873, appearanceID=129792, modID=304362, name=Shadow Hunter's Warmask\n[X] sourceIndex=2, setID=5873, appearanceID=129792, modID=307117, name=Chosen Bloodslayer's Spirit Shroud\n\n### ROGUE - Chosen Bloodslayer's Hexweave - Raid Finder - CHEST\n[X] sourceIndex=1, setID=5873, appearanceID=129785, modID=307141, name=Chosen Bloodslayer's Banded Poncho\n[ ] sourceIndex=2, setID=5873, appearanceID=129785, modID=311811, name=Chestwrap of Palpable Terror\n\n### ROGUE - Chosen Bloodslayer's Hexweave - Normal - HELM\n[ ] sourceIndex=1, setID=5874, appearanceID=129810, modID=304361, name=Shadow Hunter's Warmask\n[X] sourceIndex=2, setID=5874, appearanceID=129810, modID=307116, name=Chosen Bloodslayer's Spirit Shroud\n\n### ROGUE - Chosen Bloodslayer's Hexweave - Normal - CHEST\n[X] sourceIndex=1, setID=5874, appearanceID=129803, modID=307140, name=Chosen Bloodslayer's Banded Poncho\n[ ] sourceIndex=2, setID=5874, appearanceID=129803, modID=311812, name=Chestwrap of Palpable Terror\n\n### ROGUE - Chosen Bloodslayer's Hexweave - Heroic - HELM\n[ ] sourceIndex=1, setID=5875, appearanceID=129837, modID=304363, name=Shadow Hunter's Warmask\n[X] sourceIndex=2, setID=5875, appearanceID=129837, modID=307118, name=Chosen Bloodslayer's Spirit Shroud\n\n### ROGUE - Chosen Bloodslayer's Hexweave - Heroic - CHEST\n[X] sourceIndex=1, setID=5875, appearanceID=129830, modID=307142, name=Chosen Bloodslayer's Banded Poncho\n[ ] sourceIndex=2, setID=5875, appearanceID=129830, modID=311813, name=Chestwrap of Palpable Terror\n\n### ROGUE - Chosen Bloodslayer's Hexweave - Mythic - HELM\n[ ] sourceIndex=1, setID=5876, appearanceID=129842, modID=304364, name=Shadow Hunter's Warmask\n[X] sourceIndex=2, setID=5876, appearanceID=129842, modID=307119, name=Chosen Bloodslayer's Spirit Shroud\n\n### ROGUE - Chosen Bloodslayer's Hexweave - Mythic - CHEST\n[X] sourceIndex=1, setID=5876, appearanceID=129794, modID=307143, name=Chosen Bloodslayer's Banded Poncho\n[ ] sourceIndex=2, setID=5876, appearanceID=129794, modID=311814, name=Chestwrap of Palpable Terror\n\n### PRIEST - Cosmic Penitent's Raiment - Raid Finder - HELM\n[ ] sourceIndex=1, setID=5869, appearanceID=129547, modID=304454, name=Errant Scrollsage's Hood\n[X] sourceIndex=2, setID=5869, appearanceID=129547, modID=307477, name=Cosmic Penitent's Truesight\n\n### PRIEST - Cosmic Penitent's Raiment - Raid Finder - SHOULDERS\n[ ] sourceIndex=1, setID=5869, appearanceID=129548, modID=306605, name=Venom Rite Mantle\n[X] sourceIndex=2, setID=5869, appearanceID=129548, modID=307461, name=Cosmic Penitent's Echoing Screams\n\n### PRIEST - Cosmic Penitent's Raiment - Raid Finder - LEGGINGS\n[ ] sourceIndex=1, setID=5869, appearanceID=129551, modID=304430, name=Initiate's Sacrificial Tights\n[X] sourceIndex=2, setID=5869, appearanceID=129551, modID=307469, name=Enveloping Legwraps of the Cosmic Penitent\n\n### PRIEST - Cosmic Penitent's Raiment - Normal - HELM\n[ ] sourceIndex=1, setID=5870, appearanceID=129499, modID=304453, name=Errant Scrollsage's Hood\n[X] sourceIndex=2, setID=5870, appearanceID=129499, modID=307476, name=Cosmic Penitent's Truesight\n\n### PRIEST - Cosmic Penitent's Raiment - Normal - SHOULDERS\n[ ] sourceIndex=1, setID=5870, appearanceID=129500, modID=306604, name=Venom Rite Mantle\n[X] sourceIndex=2, setID=5870, appearanceID=129500, modID=307460, name=Cosmic Penitent's Echoing Screams\n\n### PRIEST - Cosmic Penitent's Raiment - Normal - LEGGINGS\n[ ] sourceIndex=1, setID=5870, appearanceID=129503, modID=304429, name=Initiate's Sacrificial Tights\n[X] sourceIndex=2, setID=5870, appearanceID=129503, modID=307468, name=Enveloping Legwraps of the Cosmic Penitent\n\n### PRIEST - Cosmic Penitent's Raiment - Heroic - HELM\n[ ] sourceIndex=1, setID=5871, appearanceID=129559, modID=304455, name=Errant Scrollsage's Hood\n[X] sourceIndex=2, setID=5871, appearanceID=129559, modID=307478, name=Cosmic Penitent's Truesight\n\n### PRIEST - Cosmic Penitent's Raiment - Heroic - SHOULDERS\n[ ] sourceIndex=1, setID=5871, appearanceID=129560, modID=306606, name=Venom Rite Mantle\n[X] sourceIndex=2, setID=5871, appearanceID=129560, modID=307462, name=Cosmic Penitent's Echoing Screams\n\n### PRIEST - Cosmic Penitent's Raiment - Heroic - LEGGINGS\n[ ] sourceIndex=1, setID=5871, appearanceID=129563, modID=304431, name=Initiate's Sacrificial Tights\n[X] sourceIndex=2, setID=5871, appearanceID=129563, modID=307470, name=Enveloping Legwraps of the Cosmic Penitent\n\n### PRIEST - Cosmic Penitent's Raiment - Mythic - HELM\n[ ] sourceIndex=1, setID=5872, appearanceID=129521, modID=304456, name=Errant Scrollsage's Hood\n[X] sourceIndex=2, setID=5872, appearanceID=129521, modID=307479, name=Cosmic Penitent's Truesight\n\n### PRIEST - Cosmic Penitent's Raiment - Mythic - SHOULDERS\n[ ] sourceIndex=1, setID=5872, appearanceID=129522, modID=306607, name=Venom Rite Mantle\n[X] sourceIndex=2, setID=5872, appearanceID=129522, modID=307463, name=Cosmic Penitent's Echoing Screams\n\n### PRIEST - Cosmic Penitent's Raiment - Mythic - LEGGINGS\n[ ] sourceIndex=1, setID=5872, appearanceID=129515, modID=304432, name=Initiate's Sacrificial Tights\n[X] sourceIndex=2, setID=5872, appearanceID=129515, modID=307471, name=Enveloping Legwraps of the Cosmic Penitent\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Raid Finder - HELM\n[ ] sourceIndex=1, setID=5837, appearanceID=131868, modID=304402, name=Skullguard of the Risen Sacrifice\n[X] sourceIndex=2, setID=5837, appearanceID=131868, modID=306829, name=Baleful Grave-Knight's Casque\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Raid Finder - SHOULDERS\n[ ] sourceIndex=1, setID=5837, appearanceID=131869, modID=306633, name=Pauldrons of the Forgotten Sacrifice\n[X] sourceIndex=2, setID=5837, appearanceID=131869, modID=306813, name=Baleful Grave-Knight's Gibbets\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Raid Finder - LEGGINGS\n[X] sourceIndex=1, setID=5837, appearanceID=131871, modID=306821, name=Baleful Grave-Knight's Greaves\n[ ] sourceIndex=2, setID=5837, appearanceID=131871, modID=307740, name=Chausses of Unbound Rancor\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Normal - HELM\n[ ] sourceIndex=1, setID=5838, appearanceID=131877, modID=304401, name=Skullguard of the Risen Sacrifice\n[X] sourceIndex=2, setID=5838, appearanceID=131877, modID=306828, name=Baleful Grave-Knight's Casque\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Normal - SHOULDERS\n[ ] sourceIndex=1, setID=5838, appearanceID=131878, modID=306632, name=Pauldrons of the Forgotten Sacrifice\n[X] sourceIndex=2, setID=5838, appearanceID=131878, modID=306812, name=Baleful Grave-Knight's Gibbets\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Normal - LEGGINGS\n[X] sourceIndex=1, setID=5838, appearanceID=131880, modID=306820, name=Baleful Grave-Knight's Greaves\n[ ] sourceIndex=2, setID=5838, appearanceID=131880, modID=307739, name=Chausses of Unbound Rancor\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Heroic - HELM\n[ ] sourceIndex=1, setID=5839, appearanceID=131832, modID=304403, name=Skullguard of the Risen Sacrifice\n[X] sourceIndex=2, setID=5839, appearanceID=131832, modID=306830, name=Baleful Grave-Knight's Casque\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Heroic - SHOULDERS\n[ ] sourceIndex=1, setID=5839, appearanceID=131833, modID=306634, name=Pauldrons of the Forgotten Sacrifice\n[X] sourceIndex=2, setID=5839, appearanceID=131833, modID=306814, name=Baleful Grave-Knight's Gibbets\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Heroic - LEGGINGS\n[X] sourceIndex=1, setID=5839, appearanceID=131835, modID=306822, name=Baleful Grave-Knight's Greaves\n[ ] sourceIndex=2, setID=5839, appearanceID=131835, modID=307741, name=Chausses of Unbound Rancor\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Mythic - HELM\n[ ] sourceIndex=1, setID=5840, appearanceID=131892, modID=304404, name=Skullguard of the Risen Sacrifice\n[X] sourceIndex=2, setID=5840, appearanceID=131892, modID=306831, name=Baleful Grave-Knight's Casque\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Mythic - SHOULDERS\n[ ] sourceIndex=1, setID=5840, appearanceID=131893, modID=306635, name=Pauldrons of the Forgotten Sacrifice\n[X] sourceIndex=2, setID=5840, appearanceID=131893, modID=306815, name=Baleful Grave-Knight's Gibbets\n\n### DEATHKNIGHT - Baleful Grave-Knight's Crucible - Mythic - LEGGINGS\n[X] sourceIndex=1, setID=5840, appearanceID=131862, modID=306823, name=Baleful Grave-Knight's Greaves\n[ ] sourceIndex=2, setID=5840, appearanceID=131862, modID=307742, name=Chausses of Unbound Rancor\n\n### SHAMAN - Ophidian Oracle's Prophecy - Raid Finder - HELM\n[ ] sourceIndex=1, setID=5877, appearanceID=133120, modID=304406, name=Crown of the Eternal Fang\n[X] sourceIndex=2, setID=5877, appearanceID=133120, modID=306901, name=Serpent Crown of the Ophidian Oracle\n\n### SHAMAN - Ophidian Oracle's Prophecy - Raid Finder - SHOULDERS\n[ ] sourceIndex=1, setID=5877, appearanceID=133121, modID=304410, name=Soulslither Spaulders\n[X] sourceIndex=2, setID=5877, appearanceID=133121, modID=306885, name=Hissing Mantle of the Ophidian Oracle\n\n### SHAMAN - Ophidian Oracle's Prophecy - Normal - HELM\n[ ] sourceIndex=1, setID=5878, appearanceID=133102, modID=304405, name=Crown of the Eternal Fang\n[X] sourceIndex=2, setID=5878, appearanceID=133102, modID=306900, name=Serpent Crown of the Ophidian Oracle\n\n### SHAMAN - Ophidian Oracle's Prophecy - Normal - SHOULDERS\n[ ] sourceIndex=1, setID=5878, appearanceID=133103, modID=304409, name=Soulslither Spaulders\n[X] sourceIndex=2, setID=5878, appearanceID=133103, modID=306884, name=Hissing Mantle of the Ophidian Oracle\n\n### SHAMAN - Ophidian Oracle's Prophecy - Heroic - HELM\n[ ] sourceIndex=1, setID=5879, appearanceID=133111, modID=304407, name=Crown of the Eternal Fang\n[X] sourceIndex=2, setID=5879, appearanceID=133111, modID=306902, name=Serpent Crown of the Ophidian Oracle\n\n### SHAMAN - Ophidian Oracle's Prophecy - Heroic - SHOULDERS\n[ ] sourceIndex=1, setID=5879, appearanceID=133112, modID=304411, name=Soulslither Spaulders\n[X] sourceIndex=2, setID=5879, appearanceID=133112, modID=306886, name=Hissing Mantle of the Ophidian Oracle\n\n### SHAMAN - Ophidian Oracle's Prophecy - Mythic - HELM\n[ ] sourceIndex=1, setID=5880, appearanceID=133128, modID=304408, name=Crown of the Eternal Fang\n[X] sourceIndex=2, setID=5880, appearanceID=133128, modID=306903, name=Serpent Crown of the Ophidian Oracle\n\n### SHAMAN - Ophidian Oracle's Prophecy - Mythic - SHOULDERS\n[ ] sourceIndex=1, setID=5880, appearanceID=133129, modID=304412, name=Soulslither Spaulders\n[X] sourceIndex=2, setID=5880, appearanceID=133129, modID=306887, name=Hissing Mantle of the Ophidian Oracle\n\n### MAGE - Primal Leywarden's Attire - Raid Finder - SHOULDERS\n[ ] sourceIndex=1, setID=5857, appearanceID=133568, modID=304450, name=Ornaments of the Eternal Coil\n[X] sourceIndex=2, setID=5857, appearanceID=133568, modID=307533, name=Primal Leywarden's Manaflux\n\n### MAGE - Primal Leywarden's Attire - Raid Finder - LEGGINGS\n[X] sourceIndex=1, setID=5857, appearanceID=133569, modID=307541, name=Primal Leywarden's Tailored Legwraps\n[ ] sourceIndex=2, setID=5857, appearanceID=133569, modID=311819, name=Voidweaver's Leggings\n\n### MAGE - Primal Leywarden's Attire - Normal - SHOULDERS\n[ ] sourceIndex=1, setID=5858, appearanceID=133550, modID=304449, name=Ornaments of the Eternal Coil\n[X] sourceIndex=2, setID=5858, appearanceID=133550, modID=307532, name=Primal Leywarden's Manaflux\n\n### MAGE - Primal Leywarden's Attire - Normal - LEGGINGS\n[X] sourceIndex=1, setID=5858, appearanceID=133551, modID=307540, name=Primal Leywarden's Tailored Legwraps\n[ ] sourceIndex=2, setID=5858, appearanceID=133551, modID=311820, name=Voidweaver's Leggings\n\n### MAGE - Primal Leywarden's Attire - Heroic - SHOULDERS\n[ ] sourceIndex=1, setID=5859, appearanceID=133595, modID=304451, name=Ornaments of the Eternal Coil\n[X] sourceIndex=2, setID=5859, appearanceID=133595, modID=307534, name=Primal Leywarden's Manaflux\n\n### MAGE - Primal Leywarden's Attire - Heroic - LEGGINGS\n[X] sourceIndex=1, setID=5859, appearanceID=133596, modID=307542, name=Primal Leywarden's Tailored Legwraps\n[ ] sourceIndex=2, setID=5859, appearanceID=133596, modID=311821, name=Voidweaver's Leggings\n\n### MAGE - Primal Leywarden's Attire - Mythic - SHOULDERS\n[ ] sourceIndex=1, setID=5860, appearanceID=133612, modID=304452, name=Ornaments of the Eternal Coil\n[X] sourceIndex=2, setID=5860, appearanceID=133612, modID=307535, name=Primal Leywarden's Manaflux\n\n### MAGE - Primal Leywarden's Attire - Mythic - LEGGINGS\n[X] sourceIndex=1, setID=5860, appearanceID=133587, modID=307543, name=Primal Leywarden's Tailored Legwraps\n[ ] sourceIndex=2, setID=5860, appearanceID=133587, modID=311822, name=Voidweaver's Leggings\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Raid Finder - HELM\n[X] sourceIndex=1, setID=5881, appearanceID=128969, modID=307405, name=Skull of the Damned Necrolyte\n[ ] sourceIndex=2, setID=5881, appearanceID=128969, modID=307725, name=Venomkeeper's Horrific Cowl\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Raid Finder - CHEST\n[ ] sourceIndex=1, setID=5881, appearanceID=128977, modID=304370, name=Tidebound Sorcereress's Robes\n[X] sourceIndex=2, setID=5881, appearanceID=128977, modID=307429, name=Damned Necrolyte's Rattling Robes\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Raid Finder - GAUNTLETS\n[ ] sourceIndex=1, setID=5881, appearanceID=128974, modID=304458, name=Grasps of the Eternal Shadow\n[X] sourceIndex=2, setID=5881, appearanceID=128974, modID=307413, name=Damned Necrolyte's Charred Grasps\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Normal - HELM\n[X] sourceIndex=1, setID=5882, appearanceID=128978, modID=307404, name=Skull of the Damned Necrolyte\n[ ] sourceIndex=2, setID=5882, appearanceID=128978, modID=307724, name=Venomkeeper's Horrific Cowl\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Normal - CHEST\n[ ] sourceIndex=1, setID=5882, appearanceID=128986, modID=304369, name=Tidebound Sorcereress's Robes\n[X] sourceIndex=2, setID=5882, appearanceID=128986, modID=307428, name=Damned Necrolyte's Rattling Robes\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Normal - GAUNTLETS\n[ ] sourceIndex=1, setID=5882, appearanceID=128983, modID=304457, name=Grasps of the Eternal Shadow\n[X] sourceIndex=2, setID=5882, appearanceID=128983, modID=307412, name=Damned Necrolyte's Charred Grasps\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Heroic - HELM\n[X] sourceIndex=1, setID=5883, appearanceID=128987, modID=307406, name=Skull of the Damned Necrolyte\n[ ] sourceIndex=2, setID=5883, appearanceID=128987, modID=307726, name=Venomkeeper's Horrific Cowl\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Heroic - CHEST\n[ ] sourceIndex=1, setID=5883, appearanceID=128995, modID=304371, name=Tidebound Sorcereress's Robes\n[X] sourceIndex=2, setID=5883, appearanceID=128995, modID=307430, name=Damned Necrolyte's Rattling Robes\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Heroic - GAUNTLETS\n[ ] sourceIndex=1, setID=5883, appearanceID=128992, modID=304459, name=Grasps of the Eternal Shadow\n[X] sourceIndex=2, setID=5883, appearanceID=128992, modID=307414, name=Damned Necrolyte's Charred Grasps\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Mythic - HELM\n[X] sourceIndex=1, setID=5884, appearanceID=129029, modID=307407, name=Skull of the Damned Necrolyte\n[ ] sourceIndex=2, setID=5884, appearanceID=129029, modID=307727, name=Venomkeeper's Horrific Cowl\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Mythic - CHEST\n[ ] sourceIndex=1, setID=5884, appearanceID=129004, modID=304372, name=Tidebound Sorcereress's Robes\n[X] sourceIndex=2, setID=5884, appearanceID=129004, modID=307431, name=Damned Necrolyte's Rattling Robes\n\n### WARLOCK - Damned Necrolyte's Shattered Restraints - Mythic - GAUNTLETS\n[ ] sourceIndex=1, setID=5884, appearanceID=129001, modID=304460, name=Grasps of the Eternal Shadow\n[X] sourceIndex=2, setID=5884, appearanceID=129001, modID=307415, name=Damned Necrolyte's Charred Grasps\n\n### MONK - Guile of the Monkey King - Raid Finder - HELM\n[ ] sourceIndex=1, setID=5861, appearanceID=128242, modID=306618, name=Temple Delver's Mystic Helm\n[X] sourceIndex=2, setID=5861, appearanceID=128242, modID=307189, name=Monkey King's Unyielding Visage\n\n### MONK - Guile of the Monkey King - Raid Finder - LEGGINGS\n[ ] sourceIndex=1, setID=5861, appearanceID=128245, modID=304386, name=Coiled Hex Legguards\n[X] sourceIndex=2, setID=5861, appearanceID=128245, modID=307181, name=Pantaloons of the Monkey King\n\n### MONK - Guile of the Monkey King - Normal - HELM\n[ ] sourceIndex=1, setID=5862, appearanceID=128215, modID=306617, name=Temple Delver's Mystic Helm\n[X] sourceIndex=2, setID=5862, appearanceID=128215, modID=307188, name=Monkey King's Unyielding Visage\n\n### MONK - Guile of the Monkey King - Normal - LEGGINGS\n[ ] sourceIndex=1, setID=5862, appearanceID=128218, modID=304385, name=Coiled Hex Legguards\n[X] sourceIndex=2, setID=5862, appearanceID=128218, modID=307180, name=Pantaloons of the Monkey King\n\n### MONK - Guile of the Monkey King - Heroic - HELM\n[ ] sourceIndex=1, setID=5863, appearanceID=128260, modID=306619, name=Temple Delver's Mystic Helm\n[X] sourceIndex=2, setID=5863, appearanceID=128260, modID=307190, name=Monkey King's Unyielding Visage\n\n### MONK - Guile of the Monkey King - Heroic - LEGGINGS\n[ ] sourceIndex=1, setID=5863, appearanceID=128263, modID=304387, name=Coiled Hex Legguards\n[X] sourceIndex=2, setID=5863, appearanceID=128263, modID=307182, name=Pantaloons of the Monkey King\n\n### MONK - Guile of the Monkey King - Mythic - HELM\n[ ] sourceIndex=1, setID=5864, appearanceID=128271, modID=306620, name=Temple Delver's Mystic Helm\n[X] sourceIndex=2, setID=5864, appearanceID=128271, modID=307191, name=Monkey King's Unyielding Visage\n\n### MONK - Guile of the Monkey King - Mythic - LEGGINGS\n[ ] sourceIndex=1, setID=5864, appearanceID=128227, modID=304388, name=Coiled Hex Legguards\n[X] sourceIndex=2, setID=5864, appearanceID=128227, modID=307183, name=Pantaloons of the Monkey King\n\n### DRUID - Bark of the Enigmatic Dreamwatcher - Raid Finder - HELM\n[X] sourceIndex=1, setID=5845, appearanceID=133881, modID=307261, name=Enigmatic Dreamwatcher's Somnolent Stare\n[ ] sourceIndex=2, setID=5845, appearanceID=133881, modID=307729, name=Gaze of the Coiled Watcher\n\n### DRUID - Bark of the Enigmatic Dreamwatcher - Raid Finder - CHEST\n[ ] sourceIndex=1, setID=5845, appearanceID=133889, modID=304426, name=Vestment of the Awakening\n[X] sourceIndex=2, setID=5845, appearanceID=133889, modID=307285, name=Enigmatic Dreamwatcher's Lunar Raiment\n\n### DRUID - Bark of the Enigmatic Dreamwatcher - Normal - HELM\n[X] sourceIndex=1, setID=5846, appearanceID=133845, modID=307260, name=Enigmatic Dreamwatcher's Somnolent Stare\n[ ] sourceIndex=2, setID=5846, appearanceID=133845, modID=307728, name=Gaze of the Coiled Watcher\n\n### DRUID - Bark of the Enigmatic Dreamwatcher - Normal - CHEST\n[ ] sourceIndex=1, setID=5846, appearanceID=133853, modID=304425, name=Vestment of the Awakening\n[X] sourceIndex=2, setID=5846, appearanceID=133853, modID=307284, name=Enigmatic Dreamwatcher's Lunar Raiment\n\n### DRUID - Bark of the Enigmatic Dreamwatcher - Heroic - HELM\n[X] sourceIndex=1, setID=5847, appearanceID=133836, modID=307262, name=Enigmatic Dreamwatcher's Somnolent Stare\n[ ] sourceIndex=2, setID=5847, appearanceID=133836, modID=307730, name=Gaze of the Coiled Watcher\n\n### DRUID - Bark of the Enigmatic Dreamwatcher - Heroic - CHEST\n[ ] sourceIndex=1, setID=5847, appearanceID=133844, modID=304427, name=Vestment of the Awakening\n[X] sourceIndex=2, setID=5847, appearanceID=133844, modID=307286, name=Enigmatic Dreamwatcher's Lunar Raiment\n\n### DRUID - Bark of the Enigmatic Dreamwatcher - Mythic - HELM\n[X] sourceIndex=1, setID=5848, appearanceID=133896, modID=307263, name=Enigmatic Dreamwatcher's Somnolent Stare\n[ ] sourceIndex=2, setID=5848, appearanceID=133896, modID=307731, name=Gaze of the Coiled Watcher\n\n### DRUID - Bark of the Enigmatic Dreamwatcher - Mythic - CHEST\n[ ] sourceIndex=1, setID=5848, appearanceID=133871, modID=304428, name=Vestment of the Awakening\n[X] sourceIndex=2, setID=5848, appearanceID=133871, modID=307287, name=Enigmatic Dreamwatcher's Lunar Raiment\n\n### DEMONHUNTER - Abyssal Doomhound's Pursuit - Raid Finder - SHOULDERS\n[ ] sourceIndex=1, setID=5841, appearanceID=131514, modID=304470, name=Frothing Venom Spaulders\n[X] sourceIndex=2, setID=5841, appearanceID=131514, modID=307317, name=Abyssal Doomhound's Jaws\n\n### DEMONHUNTER - Abyssal Doomhound's Pursuit - Raid Finder - GAUNTLETS\n[ ] sourceIndex=1, setID=5841, appearanceID=131519, modID=304422, name=Ruthless Slaughtergrips\n[X] sourceIndex=2, setID=5841, appearanceID=131519, modID=307341, name=Abyssal Doomhound's Studded Gauntlets\n\n### DEMONHUNTER - Abyssal Doomhound's Pursuit - Normal - SHOULDERS\n[ ] sourceIndex=1, setID=5842, appearanceID=131532, modID=304469, name=Frothing Venom Spaulders\n[X] sourceIndex=2, setID=5842, appearanceID=131532, modID=307316, name=Abyssal Doomhound's Jaws\n\n### DEMONHUNTER - Abyssal Doomhound's Pursuit - Normal - GAUNTLETS\n[ ] sourceIndex=1, setID=5842, appearanceID=131537, modID=304421, name=Ruthless Slaughtergrips\n[X] sourceIndex=2, setID=5842, appearanceID=131537, modID=307340, name=Abyssal Doomhound's Studded Gauntlets\n\n### DEMONHUNTER - Abyssal Doomhound's Pursuit - Heroic - SHOULDERS\n[ ] sourceIndex=1, setID=5843, appearanceID=131496, modID=304471, name=Frothing Venom Spaulders\n[X] sourceIndex=2, setID=5843, appearanceID=131496, modID=307318, name=Abyssal Doomhound's Jaws\n\n### DEMONHUNTER - Abyssal Doomhound's Pursuit - Heroic - GAUNTLETS\n[ ] sourceIndex=1, setID=5843, appearanceID=131501, modID=304423, name=Ruthless Slaughtergrips\n[X] sourceIndex=2, setID=5843, appearanceID=131501, modID=307342, name=Abyssal Doomhound's Studded Gauntlets\n\n### DEMONHUNTER - Abyssal Doomhound's Pursuit - Mythic - SHOULDERS\n[ ] sourceIndex=1, setID=5844, appearanceID=131540, modID=304472, name=Frothing Venom Spaulders\n[X] sourceIndex=2, setID=5844, appearanceID=131540, modID=307319, name=Abyssal Doomhound's Jaws\n\n### DEMONHUNTER - Abyssal Doomhound's Pursuit - Mythic - GAUNTLETS\n[ ] sourceIndex=1, setID=5844, appearanceID=131492, modID=304424, name=Ruthless Slaughtergrips\n[X] sourceIndex=2, setID=5844, appearanceID=131492, modID=307343, name=Abyssal Doomhound's Studded Gauntlets\n\n### EVOKER - Echo of Calamity - Raid Finder - CHEST\n[X] sourceIndex=1, setID=5849, appearanceID=131731, modID=307069, name=Searing Caldera of Calamity\n[ ] sourceIndex=2, setID=5849, appearanceID=131731, modID=307733, name=Awoken Dreadfang Cuirass\n\n### EVOKER - Echo of Calamity - Raid Finder - GAUNTLETS\n[ ] sourceIndex=1, setID=5849, appearanceID=131735, modID=304438, name=Grips of Swirling Fury\n[X] sourceIndex=2, setID=5849, appearanceID=131735, modID=307053, name=Calamitous Echo's Ebon Greathorns\n\n### EVOKER - Echo of Calamity - Raid Finder - LEGGINGS\n[ ] sourceIndex=1, setID=5849, appearanceID=131732, modID=304434, name=Cuisses of the Uncoiled Union\n[X] sourceIndex=2, setID=5849, appearanceID=131732, modID=307037, name=Earthen Pillars of Calamity\n\n### EVOKER - Echo of Calamity - Normal - CHEST\n[X] sourceIndex=1, setID=5850, appearanceID=131704, modID=307068, name=Searing Caldera of Calamity\n[ ] sourceIndex=2, setID=5850, appearanceID=131704, modID=307732, name=Awoken Dreadfang Cuirass\n\n### EVOKER - Echo of Calamity - Normal - GAUNTLETS\n[ ] sourceIndex=1, setID=5850, appearanceID=131708, modID=304437, name=Grips of Swirling Fury\n[X] sourceIndex=2, setID=5850, appearanceID=131708, modID=307052, name=Calamitous Echo's Ebon Greathorns\n\n### EVOKER - Echo of Calamity - Normal - LEGGINGS\n[ ] sourceIndex=1, setID=5850, appearanceID=131705, modID=304433, name=Cuisses of the Uncoiled Union\n[X] sourceIndex=2, setID=5850, appearanceID=131705, modID=307036, name=Earthen Pillars of Calamity\n\n### EVOKER - Echo of Calamity - Heroic - CHEST\n[X] sourceIndex=1, setID=5851, appearanceID=131722, modID=307070, name=Searing Caldera of Calamity\n[ ] sourceIndex=2, setID=5851, appearanceID=131722, modID=307734, name=Awoken Dreadfang Cuirass\n\n### EVOKER - Echo of Calamity - Heroic - GAUNTLETS\n[ ] sourceIndex=1, setID=5851, appearanceID=131726, modID=304439, name=Grips of Swirling Fury\n[X] sourceIndex=2, setID=5851, appearanceID=131726, modID=307054, name=Calamitous Echo's Ebon Greathorns\n\n### EVOKER - Echo of Calamity - Heroic - LEGGINGS\n[ ] sourceIndex=1, setID=5851, appearanceID=131723, modID=304435, name=Cuisses of the Uncoiled Union\n[X] sourceIndex=2, setID=5851, appearanceID=131723, modID=307038, name=Earthen Pillars of Calamity\n\n### EVOKER - Echo of Calamity - Mythic - CHEST\n[X] sourceIndex=1, setID=5852, appearanceID=131764, modID=307071, name=Searing Caldera of Calamity\n[ ] sourceIndex=2, setID=5852, appearanceID=131764, modID=307735, name=Awoken Dreadfang Cuirass\n\n### EVOKER - Echo of Calamity - Mythic - GAUNTLETS\n[ ] sourceIndex=1, setID=5852, appearanceID=131744, modID=304440, name=Grips of Swirling Fury\n[X] sourceIndex=2, setID=5852, appearanceID=131744, modID=307055, name=Calamitous Echo's Ebon Greathorns\n\n### EVOKER - Echo of Calamity - Mythic - LEGGINGS\n[ ] sourceIndex=1, setID=5852, appearanceID=131741, modID=304436, name=Cuisses of the Uncoiled Union\n[X] sourceIndex=2, setID=5852, appearanceID=131741, modID=307039, name=Earthen Pillars of Calamity"
+}

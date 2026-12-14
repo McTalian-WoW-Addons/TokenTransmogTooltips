@@ -1,4 +1,4 @@
-.PHONY: seed validate_data compare_data scripts_test build watch boot_sim test test-cov test-only test-file test-pattern test-ci lua_deps help
+.PHONY: find generate generate_ingame wowhead_scrape seed validate_data compare_data scripts_test build watch boot_sim test test-cov test-only test-file test-pattern test-ci lua_deps help
 
 # Variables
 ROCKSBIN := $(HOME)/.luarocks/bin
@@ -20,6 +20,10 @@ help:
 	@echo "  lua_deps            - Install Lua dependencies"
 	@echo "  seed RAID=\"...\"     - Print token data for a raid from wago.tools"
 	@echo "                        Example: make seed RAID=\"Manaforge Omega\""
+	@echo "  find RAID=\"...\"     - List wago journal instances and set groups matching a name"
+	@echo "  generate RAID=\"...\" - Write Raids/<Dir>/ for a raid from wago.tools (ARGS for seed flags)"
+	@echo "  generate_ingame INPUT=... ARGS=... - Write Raids/<Dir>/ from pasted in-game output"
+	@echo "  wowhead_scrape ARGS=... - Scrape token IDs from Wowhead for non-raid sources"
 	@echo "  validate_data       - Check appearance/mod IDs against wago.tools"
 	@echo "  compare_data        - Compare every supported raid with wago.tools"
 	@echo "  scripts_test        - Run tests for the Python scripts in .scripts/"
@@ -81,6 +85,30 @@ seed:
 		exit 1; \
 	fi
 	@python3 .scripts/wago_seed.py "$(RAID)" $(ARGS)
+
+find:
+	@if [ -z "$(RAID)" ]; then echo "Usage: make find RAID=\"venom\""; exit 1; fi
+	@python3 .scripts/wago_seed.py "$(RAID)" --find
+
+# Seed from wago.tools into a plan, then render it under Raids/ and register it.
+# GEN_ARGS passes token_gen.py flags, e.g. GEN_ARGS='--out /tmp/x' or '--force'.
+PLAN ?= .cache/token-plan.json
+generate:
+	@if [ -z "$(RAID)" ]; then echo "Usage: make generate RAID=\"The Venomous Abyss\" [ARGS=...] [GEN_ARGS=...]"; exit 1; fi
+	@mkdir -p .cache
+	@python3 .scripts/wago_seed.py "$(RAID)" --plan-json $(PLAN) $(ARGS)
+	@python3 .scripts/token_gen.py $(PLAN) $(GEN_ARGS)
+
+# Parse pasted Extract Tokens / tttgen output into a plan, then render it.
+# ARGS needs --dir and --pattern (plus --source-key for armor).
+generate_ingame:
+	@if [ -z "$(INPUT)" ]; then echo "Usage: make generate_ingame INPUT=.cache/token-input/x.txt ARGS='--dir X --pattern raid'"; exit 1; fi
+	@mkdir -p .cache
+	@python3 .scripts/ingame_parse.py "$(INPUT)" -o $(PLAN) $(ARGS)
+	@python3 .scripts/token_gen.py $(PLAN) $(GEN_ARGS)
+
+wowhead_scrape:
+	@python3 .scripts/wowhead_scrape.py $(ARGS)
 
 validate_data:
 	@python3 .scripts/wago_validate.py $(ARGS)

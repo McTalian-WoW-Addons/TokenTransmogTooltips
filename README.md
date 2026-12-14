@@ -7,6 +7,7 @@ It supports tokens that can be exchanged for multiple items (like tokens from Te
 It _should_ work with tokens from the following sources:
 
 - **Midnight** _12.x.x_
+  - Season 2 Raid: The Venomous Abyss (including the Slumbering Coil Curio)
   - Season 1 Raids: The Voidspire, The Dreamrift, March on Quel'Danas (including the Chiming Void Curio)
 - **The War Within** _11.x.x_
   - Season 3 Raid: Manaforge Omega (including the Hungering Void Curio)

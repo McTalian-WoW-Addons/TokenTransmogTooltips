@@ -1,0 +1,8 @@
+<Ui xsi:schemaLocation="http://www.blizzard.com/wow/ui/ ../FrameXML/UI.xsd">
+  <Script file="_index.lua"/>
+  <Include file="venomcast/_index.xml"/>
+  <Include file="venomcured/_index.xml"/>
+  <Include file="venomforged/_index.xml"/>
+  <Include file="venomwoven/_index.xml"/>
+  <Script file="tokens.lua"/>
+</Ui>

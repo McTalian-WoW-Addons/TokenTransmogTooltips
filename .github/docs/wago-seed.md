@@ -1,10 +1,28 @@
 # Seeding token data from wago.tools
 
-`.scripts/wago_seed.py` generates raid tier token data from [wago.tools](https://wago.tools/db2) DB2 exports, without the game client. It prints the same "Token Data Output" and "Appearance Data Output" blocks as the Extract Tokens button and `/tttgen`, so `/plan-token` and `/generate-token` work unchanged.
+`.scripts/wago_seed.py` generates raid tier token data from [wago.tools](https://wago.tools/db2) DB2 exports, without the game client. It feeds `.scripts/token_gen.py`, which writes the `Raids/<Dir>/` files. The `/add-token-source` skill drives the whole flow.
 
 ## Usage
 
-Paste the output into a token record:
+Find the journal instance and transmog set group names:
+
+```bash
+make find RAID="venom"
+```
+
+Generate and register a raid (writes `.cache/token-plan.json`, then `Raids/<Dir>/`):
+
+```bash
+make generate RAID="The Venomous Abyss"
+```
+
+Preview into another folder instead, without registering:
+
+```bash
+make generate RAID="The Venomous Abyss" GEN_ARGS='--out .cache/token-preview'
+```
+
+Print the raw token and appearance blocks, including the AUDIT of multi-source slots:
 
 ```bash
 make seed RAID="Manaforge Omega"
@@ -37,7 +55,7 @@ There is no direct token to item table, so the mapping is inferred:
 ## Not supported
 
 - Raids before Vault of the Incarnates: the spell text doesn't name the slot.
-- Non-raid sources: use `/tttgen` Item List mode.
+- Non-raid sources: paste `/tttgen` Item List output and use `make generate_ingame` (see `/add-token-source`).
 
 In-game checks are still worth doing before release.
 
