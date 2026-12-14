@@ -47,6 +47,7 @@ make generate RAID="<set group>" ARGS='[--instance "..."] [--dir Name]' GEN_ARGS
 make generate_ingame INPUT=.cache/token-input/<Dir>.txt ARGS='--dir <Dir> --pattern <raid|armor> [--source-key KEY] [--label "<set description>"]' GEN_ARGS='--out .cache/token-preview'
 ```
 
+- `raid` input must contain only difficulty-labelled blocks; remove World Drop or other sets from the input file first, or the parser fails.
 - `--label` keeps one Set Label description when `/tttgen` printed several tiers.
 - `--skip <id>` drops tokens with no appearance (jewelry, weapons).
 - The Wowhead scraper writes slot `TOKEN` when it cannot tell the slot; edit it in the input file before Stage 2 (the parser rejects it).
@@ -54,7 +55,7 @@ make generate_ingame INPUT=.cache/token-input/<Dir>.txt ARGS='--dir <Dir> --patt
 
 ## Stage 3 — Judge
 
-Spawn `token-audit-reviewer` (`.claude/agents/token-audit-reviewer.md`) when the
+Spawn `token-audit-reviewer` (`.claude/ROSTER.md`) when the
 plan has warnings, a non-empty audit, or the set group lists more than one patch
 in `make find`. Pass it the plan path and the set group.
 
