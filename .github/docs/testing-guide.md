@@ -156,5 +156,5 @@ Future enhancements could include:
 ## Documentation References
 
 - **[debugging-tools.md](debugging-tools.md)** - Debug tools and data collection aids
-- **[data-model.instructions.md](../instructions/data-model.instructions.md)** - Data structure and organization patterns
-- **[standards.instructions.md](../instructions/standards.instructions.md)** - Code conventions that affect data structure
+- **[add-token-source reference](../../.claude/skills/add-token-source/reference.md)** - Data structure and organization patterns
+- **[conventions.md](../../docs/agent/conventions.md)** - Code conventions that affect data structure
