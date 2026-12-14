@@ -49,6 +49,7 @@ make generate_ingame INPUT=.cache/token-input/<Dir>.txt ARGS='--dir <Dir> --patt
 
 - `--label` keeps one Set Label description when `/tttgen` printed several tiers.
 - `--skip <id>` drops tokens with no appearance (jewelry, weapons).
+- The Wowhead scraper writes slot `TOKEN` when it cannot tell the slot; edit it in the input file before Stage 2 (the parser rejects it).
 - Faction-specific tokens are not supported by the scripts; stop and tell the user.
 
 ## Stage 3 — Judge

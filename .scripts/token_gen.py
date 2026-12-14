@@ -112,6 +112,23 @@ class Plan:
                 problems.append(
                     f"token {token['id']}: slot {token['slot']} has no data"
                 )
+        if self.pattern == "raid":
+            if not self.diffs:
+                problems.append("raid plan has no difficulties")
+            known = {s[0] for s in TOKEN_SLOTS}
+            seen = set()
+            for token in self.tokens:
+                if token["slot"] not in known:
+                    problems.append(
+                        f"token {token['id']}: slot {token['slot']} is not rendered "
+                        f"(supported: {', '.join(sorted(known))})"
+                    )
+                key = (token["group"], token["slot"])
+                if key in seen:
+                    problems.append(
+                        f"token {token['id']}: duplicate {key[0]} {key[1]} token"
+                    )
+                seen.add(key)
         if self.curios and self.pattern != "raid":
             problems.append("curios are only supported in the raid pattern")
         if problems:

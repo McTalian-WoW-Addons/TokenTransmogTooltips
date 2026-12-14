@@ -179,12 +179,17 @@ def raid_plan(args, tokens, blocks):
     )
     gear = defaultdict(dict)
     labels = set()
+    unknown = sorted({str(lb) for _, lb in blocks if lb not in DIFFICULTY_LABELS})
+    if unknown:
+        sys.exit(
+            "Raid appearance blocks need a difficulty label; got: " + ", ".join(unknown)
+        )
     for (owner, label), slots in blocks.items():
-        if label not in DIFFICULTY_LABELS:
-            continue
         labels.add(DIFFICULTY_LABELS[label])
         gear[owner][DIFFICULTY_LABELS[label]] = slots
     difficulties = [key for _, key, _ in wago_seed.DIFFICULTIES if key in labels]
+    if not difficulties:
+        sys.exit("No raid appearance blocks with a difficulty label found")
     slots = [s for s in SLOT_ORDER if any(t["slot"] == s for t in group_tokens)]
     return {
         "dir": args.dir,
@@ -280,9 +285,23 @@ def main(argv=None):
     text, audit = split_audit(Path(args.input).read_text(encoding="utf-8"))
     tokens = [t for t in parse_tokens(text) if t["id"] not in args.skip]
     blocks = parse_appearances(text)
+    unmatched = []
     for (owner, label, slot), pick in parse_audit(audit).items():
         if (owner, label) in blocks:
             blocks[(owner, label)][slot] = pick
+        else:
+            unmatched.append(f"{owner} - {label} - {slot}")
+    if unmatched:
+        sys.exit("AUDIT picks match no appearance block:\n  " + "\n  ".join(unmatched))
+    bad_slots = sorted(
+        {t["slot"] for t in tokens if t["classes"] or args.pattern == "armor"}
+        - set(SLOT_ORDER)
+    )
+    if bad_slots:
+        sys.exit(
+            f"Token slot(s) not in {', '.join(SLOT_ORDER)}: {', '.join(bad_slots)}; "
+            "edit the slot in the input file (the Wowhead scraper writes TOKEN when unknown)"
+        )
     if not tokens or not blocks:
         sys.exit(
             f"Found {len(tokens)} token lines and {len(blocks)} appearance blocks; need both"
